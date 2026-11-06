@@ -1,0 +1,13 @@
+{
+  "bundle_hash": "sha256:d5f4a13340187929d45762c1e17c7b99546b6fb7d211e882cc4a079baacc12fa",
+  "scanner_version": "skills-guard-v10",
+  "source": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/poteto-mode/SKILL.md",
+  "source_url": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/poteto-mode/SKILL.md",
+  "verdict": "safe",
+  "trust_level": "community",
+  "findings": [],
+  "rules": [],
+  "scanned_at": "2026-11-01T06:05:15.486697+00:00",
+  "summary": "poteto-mode: clean scan, no threats detected",
+  "fresh": true
+}

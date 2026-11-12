@@ -4921,7 +4921,7 @@
       "identifier": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/arena/SKILL.md",
       "trust_level": "community",
       "scan_verdict": "safe",
-      "content_hash": "sha256:20065dbacbbda270",
+      "content_hash": "sha256:5b675477b97a131c",
       "install_path": "arena",
       "files": [
         "SKILL.md"
@@ -4932,20 +4932,20 @@
         "awaiting_name": false
       },
       "scan_provenance": {
-        "bundle_hash": "sha256:20065dbacbbda270c36d1cc36fb2839f0cd48766f3c83105bd4d6c26969fafda",
+        "bundle_hash": "sha256:5b675477b97a131c53458e3b4a36f1b86fc3e73abc71f047d5c5c8f272b5300d",
         "scanner_version": "skills-guard-v10",
         "source": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/arena/SKILL.md",
         "source_url": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/arena/SKILL.md",
-        "verdict": "safe",
         "trust_level": "community",
+        "verdict": "safe",
         "findings": [],
         "rules": [],
-        "scanned_at": "2026-11-01T06:05:15.817396+00:00",
+        "scanned_at": "2026-11-12T11:50:20.720360+00:00",
         "summary": "arena: clean scan, no threats detected",
         "fresh": true
       },
-      "installed_at": "2026-11-01T06:05:15.819670+00:00",
-      "updated_at": "2026-11-01T06:05:15.819670+00:00"
+      "installed_at": "2026-11-12T11:50:20.737597+00:00",
+      "updated_at": "2026-11-12T11:50:20.737597+00:00"
     },
     "automate-me": {
       "source": "url",

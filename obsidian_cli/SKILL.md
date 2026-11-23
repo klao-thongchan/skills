@@ -1,10 +1,10 @@
 ---
 name: obsidian_cli
-description: Operate Klao's Obsidian vault through its native CLI.
-version: 1.1.0
+description: Operate Klao's Obsidian vault through its native CLI, including writing requested articles into the vault and replying briefly in Telegram chat.
+version: 1.2.0
 metadata:
   hermes:
-    tags: [obsidian, cli, markdown, pkm, vault, sundayhalfob, notes, knowledge-base, workflows, prompts]
+    tags: [obsidian, cli, markdown, pkm, vault, sundayhalfob, notes, knowledge-base, workflows, prompts, articles, telegram]
     category: note-taking
     requires_toolsets: [terminal]
     config:
@@ -57,6 +57,7 @@ Use this skill when Klao asks to:
 - create templates
 - learn from the Obsidian vault
 - turn raw articles into durable Markdown artifacts
+- write an article (save the full article into the vault, then answer the question/hypothesis/article briefly in Telegram chat)
 - open notes in Obsidian
 - use Obsidian CLI
 
@@ -749,16 +750,23 @@ Example MOC destinations:
 
 ## Article Processing Workflow
 
-When Klao provides an article or requests an article written into the vault:
+When Klao provides an article or tells any profile to write an article:
 
-1. Route into `20_Articles/<YYYY>_Article/` matching the current year (e.g. `20_Articles/2026_Article/`).
-2. Verify target note path does not already exist before creating; prompt before overwriting.
-3. Prepend standard YAML frontmatter (`title`, `description`, `date`, `categories`, `keywords`, `slug`) and temporal wikilink breadcrumbs (`Created date: [[...]]`, `Created month: [[...]]`, `Created quarter: [[...]]`, `Created year: [[...]]`, `Tags: [[...]]`).
+1. Route the full article directly into `20_Articles/<YYYY>_Article/` matching the current year (e.g. `20_Articles/2026_Article/`).
+2. Verify the target note path does not already exist before creating; prompt before overwriting.
+3. Prepend standard YAML frontmatter (`title`, `description`, `date`, `categories`, `keywords`, `slug`) and temporal wikilink breadcrumbs (`Created date: [[YYYY-MM-DD]]`, `Created month: [[YYYY-MM]]`, `Created quarter: [[YYYY-Q#]]`, `Created year: [[YYYY]]`, `Tags: [[...]]`).
 4. Treat raw articles as source material; synthesize with concrete mechanisms, empirical evidence, and clear structural implications.
 5. Extract durable concepts into `30_Area/` or `31_Technical_Area/` only if requested.
 6. Create workflows in `60_Workflows/` only when the article contains repeatable execution logic.
 7. Create prompts in `70_Prompts/` only when the article contains reusable prompt patterns.
-8. Verify creation by checking note outline via Obsidian CLI (`obsidian outline path="..."`). Avoid piping large files through `obsidian read` during verification as Obsidian CLI IPC can time out on long notes.
+8. For long articles, write via shell heredoc (`cat > "$VAULT_PATH/20_Articles/<YYYY>_Article/<Title>.md" <<'MARKDOWN'`) or `obsidian create`, then verify creation by checking the note outline via Obsidian CLI (`cd "$VAULT_PATH" && obsidian outline path="..."`, or verify the on-disk file if CLI IPC times out). Avoid piping large files through `obsidian read` during verification as Obsidian CLI IPC can time out on long notes.
+
+### Telegram / Chat Delivery Rule (Mandatory for Articles)
+
+- After writing the full article into the Obsidian vault, **do not paste the full article into Telegram chat** unless Klao explicitly asks for the full text in chat.
+- Reply briefly in Telegram chat with:
+  1. A concise, direct answer to Klao's question, hypothesis verdict, or core thesis and key takeaways of the article (short paragraph or 3–5 concise bullets).
+  2. The exact Obsidian vault path / note title where the full article was saved (e.g., `20_Articles/2026_Article/<Title>.md`).
 
 ### Visual and Infographic Knowledge Ingestion
 
@@ -846,6 +854,8 @@ Template notes should be reusable and generic.
 Do not mix templates with actual project content.
 
 ## Reporting Format
+
+For Telegram article-writing replies, use the concise delivery format in `### Telegram / Chat Delivery Rule (Mandatory for Articles)` (brief answer/hypothesis/takeaways + saved vault path) instead of dumping the verbose operation log below unless requested or an error occurred.
 
 After every Obsidian operation, report:
 

@@ -1,0 +1,13 @@
+{
+  "bundle_hash": "sha256:8a2f4e802795aaf875c23f66eca672b374a413a2c3196c28cee2a27f253eeae1",
+  "scanner_version": "skills-guard-v16",
+  "source": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/principle-type-system-discipline/SKILL.md",
+  "source_url": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/principle-type-system-discipline/SKILL.md",
+  "trust_level": "community",
+  "verdict": "safe",
+  "findings": [],
+  "rules": [],
+  "scanned_at": "2026-11-25T00:03:46.752098+00:00",
+  "summary": "principle-type-system-discipline: clean scan, no threats detected",
+  "fresh": true
+}

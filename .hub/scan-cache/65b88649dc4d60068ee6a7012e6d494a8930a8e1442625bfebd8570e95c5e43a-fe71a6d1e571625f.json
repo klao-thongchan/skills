@@ -1,0 +1,13 @@
+{
+  "bundle_hash": "sha256:65b88649dc4d60068ee6a7012e6d494a8930a8e1442625bfebd8570e95c5e43a",
+  "scanner_version": "skills-guard-v16",
+  "source": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/principle-sequence-verifiable-units/SKILL.md",
+  "source_url": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/principle-sequence-verifiable-units/SKILL.md",
+  "trust_level": "community",
+  "verdict": "safe",
+  "findings": [],
+  "rules": [],
+  "scanned_at": "2026-11-25T00:03:46.495845+00:00",
+  "summary": "principle-sequence-verifiable-units: clean scan, no threats detected",
+  "fresh": true
+}

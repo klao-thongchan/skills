@@ -1,0 +1,13 @@
+{
+  "bundle_hash": "sha256:c0eec8a33ce2ccd7214d0ee5188530ba1d888a3dc08dc89c3028b2099c378e09",
+  "scanner_version": "skills-guard-v16",
+  "source": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/principle-boundary-discipline/SKILL.md",
+  "source_url": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/principle-boundary-discipline/SKILL.md",
+  "trust_level": "community",
+  "verdict": "safe",
+  "findings": [],
+  "rules": [],
+  "scanned_at": "2026-11-25T00:03:45.434023+00:00",
+  "summary": "principle-boundary-discipline: clean scan, no threats detected",
+  "fresh": true
+}

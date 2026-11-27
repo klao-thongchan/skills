@@ -1,0 +1,13 @@
+{
+  "bundle_hash": "sha256:bcbd0a9dd1e58216db268113f52c740b901514a8172151a53b3e75ca66f3540b",
+  "scanner_version": "skills-guard-v16",
+  "source": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/principle-build-the-lever/SKILL.md",
+  "source_url": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/principle-build-the-lever/SKILL.md",
+  "trust_level": "community",
+  "verdict": "safe",
+  "findings": [],
+  "rules": [],
+  "scanned_at": "2026-11-25T00:03:45.523964+00:00",
+  "summary": "principle-build-the-lever: clean scan, no threats detected",
+  "fresh": true
+}

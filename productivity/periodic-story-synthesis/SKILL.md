@@ -25,9 +25,9 @@ Use Asia/Bangkok calendar boundaries. A scheduled run always targets the immedia
 
 | Mode | Source preference | Exact destination | Idempotency heading |
 |---|---|---|---|
-| Monthly | Daily notes for every date in the month | `02_Monthly/YYYY-MM.md` | `## Monthly Story Synthesis` |
-| Quarterly | The three monthly synthesis blocks; daily notes fill documented gaps | `03_Quarterly/YYYY-QN.md` | `## Quarterly Story Synthesis` |
-| Yearly | The four quarterly synthesis blocks; monthly or daily notes fill documented gaps | `04_Yearly/YYYY.md` | `## Yearly Story Synthesis` |
+| Monthly | All available daily notes in the month; do not wait for full calendar coverage | `02_Monthly/YYYY-MM.md` | `## Monthly Story Synthesis` |
+| Quarterly | All available monthly synthesis blocks; available daily notes may fill documented gaps | `03_Quarterly/YYYY-QN.md` | `## Quarterly Story Synthesis` |
+| Yearly | All available quarterly synthesis blocks; available monthly/daily notes may fill documented gaps | `04_Yearly/YYYY.md` | `## Yearly Story Synthesis` |
 
 Resolve the periodic root from the cron prompt or verified vault convention. In this vault, the active year uses `10_Periodic/YYYY_Periodic`; a completed archived year uses `11_Periodic_Archive/YYYY_Periodic`. Prefer the exact active root. Use the archive root only when the active root is absent and the archive root exists. Stop with a clear prerequisite if neither exact root and its numbered subfolders exist. Never discover destinations through fuzzy filename matching. Validate that every source filename belongs to the target period and that the destination filename names that exact period.
 
@@ -35,7 +35,7 @@ Treat existing article indexes and unrelated note sections as preserved content,
 
 ## Evidence hierarchy
 
-Enumerate the expected lower-level periods before reading. Record which expected notes exist, which are missing, and which lack a complete synthesis block. Missing notes are coverage gaps; they do not prove that nothing happened.
+Enumerate expected lower-level periods before reading. Process the evidence that is available; missing notes or incomplete blocks are coverage gaps, not blockers. Never infer that nothing happened on missing dates. Mark the review as partial in Coverage, list exact missing or incomplete sources, and qualify conclusions to the evidence actually reviewed. Stop only for a concrete integrity blocker (for example, wrong-period sources, unreadable evidence, or an unsafe destination conflict), not merely because coverage is incomplete.
 
 Prefer the nearest complete lower-level synthesis because it has already deduplicated source activity. Use the next lower level only to fill a named gap or verify a material claim. Do not count the same event again when it appears across daily, monthly, and quarterly notes.
 

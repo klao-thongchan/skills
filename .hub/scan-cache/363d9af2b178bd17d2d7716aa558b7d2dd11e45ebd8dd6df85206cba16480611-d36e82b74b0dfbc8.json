@@ -1,0 +1,13 @@
+{
+  "bundle_hash": "sha256:363d9af2b178bd17d2d7716aa558b7d2dd11e45ebd8dd6df85206cba16480611",
+  "scanner_version": "skills-guard-v16",
+  "source": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/principle-prove-it-works/SKILL.md",
+  "source_url": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/principle-prove-it-works/SKILL.md",
+  "trust_level": "community",
+  "verdict": "safe",
+  "findings": [],
+  "rules": [],
+  "scanned_at": "2026-11-25T00:03:46.325800+00:00",
+  "summary": "principle-prove-it-works: clean scan, no threats detected",
+  "fresh": true
+}

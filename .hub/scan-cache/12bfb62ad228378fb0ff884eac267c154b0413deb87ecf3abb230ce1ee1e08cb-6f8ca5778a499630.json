@@ -1,0 +1,13 @@
+{
+  "bundle_hash": "sha256:12bfb62ad228378fb0ff884eac267c154b0413deb87ecf3abb230ce1ee1e08cb",
+  "scanner_version": "skills-guard-v16",
+  "source": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/principle-fix-root-causes/SKILL.md",
+  "source_url": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/principle-fix-root-causes/SKILL.md",
+  "trust_level": "community",
+  "verdict": "safe",
+  "findings": [],
+  "rules": [],
+  "scanned_at": "2026-11-25T00:03:45.793594+00:00",
+  "summary": "principle-fix-root-causes: clean scan, no threats detected",
+  "fresh": true
+}

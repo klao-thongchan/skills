@@ -1,0 +1,13 @@
+{
+  "bundle_hash": "sha256:6d8389590ef9516157c253eddecb90a476e60f001a4215c32598c4874335829c",
+  "scanner_version": "skills-guard-v16",
+  "source": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/principle-foundational-thinking/SKILL.md",
+  "source_url": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/principle-foundational-thinking/SKILL.md",
+  "trust_level": "community",
+  "verdict": "safe",
+  "findings": [],
+  "rules": [],
+  "scanned_at": "2026-11-25T00:03:45.884058+00:00",
+  "summary": "principle-foundational-thinking: clean scan, no threats detected",
+  "fresh": true
+}

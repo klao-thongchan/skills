@@ -1030,6 +1030,14 @@ Hermes can drive macOS apps in the background with `computer_use` without steali
 
 Kanban orchestration is a routing workflow: the orchestrator decomposes and dispatches instead of doing the work itself; workers orient, execute, heartbeat, block/complete with evidence, and keep workspace state clean. Do not mix orchestrator and worker responsibilities in the same run.
 
+#### Multi-profile skill distribution and directory synchronization
+
+When copying or synchronizing skills from the default home (`~/.hermes/skills/`) to profile-isolated directories (`~/.hermes/profiles/<name>/skills/`):
+- Maintain exact directory hierarchy: copy `skills/<category>/<skill-name>` directly to `profiles/<name>/skills/<category>/<skill-name>`. Do not append the source directory's basename to an already target-named destination (which causes nested duplicate paths like `category/skill-name/skill-name/SKILL.md`).
+- Always check the destination relative path before invoking `shutil.copytree` or recursive copy scripts. Verify that destination relative paths match source relative paths 1:1.
+- Treat profile skill trees as separate namespaces: never mutate or delete from the source default profile when synchronizing outward to specialist profiles.
+- When cleaning up mistakenly nested skill directories, use exact paths matching `<name>/<name>/SKILL.md` to avoid touching canonical skills.
+
 ### Commit Conventions
 
 ```

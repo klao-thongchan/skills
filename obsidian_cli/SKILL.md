@@ -309,7 +309,8 @@ Use this folder for evergreen conceptual notes, area-level MOCs, and captured ch
 #### Chat Conversation & Q&A Note Standard
 
 When turning conversational Q&A, travel guides, or topic discussions into vault notes under `30_Area/chatGPT Conversations/`:
-Prepend the standard vault temporal wikilink header:
+1. Check for filename collisions first (`obsidian files | grep ...`).
+2. Prepend the standard vault temporal wikilink header:
 
 ```markdown
 Created date: [[YYYY-MM-DD]]
@@ -317,6 +318,9 @@ Created month: [[YYYY-MM]]
 Created quarter: [[YYYY-Q#]]
 Created year: [[YYYY]]
 ```
+
+3. Connect to the vault graph: add a `## Related notes` section at the end linking 2–4 relevant existing notes so the note does not become an orphan.
+4. Verify structure with `obsidian outline path="30_Area/chatGPT Conversations/<Title>.md"` instead of piping whole files.
 
 Examples:
 

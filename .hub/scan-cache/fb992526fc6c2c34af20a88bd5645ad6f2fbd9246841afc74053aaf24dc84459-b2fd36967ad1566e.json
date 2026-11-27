@@ -1,0 +1,13 @@
+{
+  "bundle_hash": "sha256:fb992526fc6c2c34af20a88bd5645ad6f2fbd9246841afc74053aaf24dc84459",
+  "scanner_version": "skills-guard-v16",
+  "source": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/unslop/SKILL.md",
+  "source_url": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/unslop/SKILL.md",
+  "trust_level": "community",
+  "verdict": "safe",
+  "findings": [],
+  "rules": [],
+  "scanned_at": "2026-11-25T00:03:47.596990+00:00",
+  "summary": "unslop: clean scan, no threats detected",
+  "fresh": true
+}

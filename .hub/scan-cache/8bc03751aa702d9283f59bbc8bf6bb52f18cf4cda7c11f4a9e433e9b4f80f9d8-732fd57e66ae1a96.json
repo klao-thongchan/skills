@@ -1,0 +1,61 @@
+{
+  "bundle_hash": "sha256:8bc03751aa702d9283f59bbc8bf6bb52f18cf4cda7c11f4a9e433e9b4f80f9d8",
+  "scanner_version": "skills-guard-v16",
+  "source": "official",
+  "source_url": "official/mlops/research/dspy",
+  "trust_level": "builtin",
+  "verdict": "safe",
+  "findings": [
+    {
+      "pattern_id": "unpinned_pip_install",
+      "severity": "medium",
+      "category": "supply_chain",
+      "file": "SKILL.md",
+      "line": 33,
+      "match": "pip install dspy",
+      "description": "pip install without version pinning"
+    },
+    {
+      "pattern_id": "unpinned_pip_install",
+      "severity": "medium",
+      "category": "supply_chain",
+      "file": "SKILL.md",
+      "line": 36,
+      "match": "pip install git+https://github.com/stanfordnlp/dspy.git",
+      "description": "pip install without version pinning"
+    },
+    {
+      "pattern_id": "unpinned_pip_install",
+      "severity": "medium",
+      "category": "supply_chain",
+      "file": "SKILL.md",
+      "line": 39,
+      "match": "pip install dspy[openai]        # OpenAI",
+      "description": "pip install without version pinning"
+    },
+    {
+      "pattern_id": "unpinned_pip_install",
+      "severity": "medium",
+      "category": "supply_chain",
+      "file": "SKILL.md",
+      "line": 40,
+      "match": "pip install dspy[anthropic]     # Anthropic Claude",
+      "description": "pip install without version pinning"
+    },
+    {
+      "pattern_id": "unpinned_pip_install",
+      "severity": "medium",
+      "category": "supply_chain",
+      "file": "SKILL.md",
+      "line": 41,
+      "match": "pip install dspy[all]           # All providers",
+      "description": "pip install without version pinning"
+    }
+  ],
+  "rules": [
+    "unpinned_pip_install"
+  ],
+  "scanned_at": "2026-11-25T00:03:43.348964+00:00",
+  "summary": "dspy: safe \u2014 5 finding(s) in supply_chain",
+  "fresh": true
+}

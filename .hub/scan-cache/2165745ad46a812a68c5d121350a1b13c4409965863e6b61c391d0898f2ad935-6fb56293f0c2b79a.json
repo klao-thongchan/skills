@@ -1,0 +1,13 @@
+{
+  "bundle_hash": "sha256:2165745ad46a812a68c5d121350a1b13c4409965863e6b61c391d0898f2ad935",
+  "scanner_version": "skills-guard-v16",
+  "source": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/swarm/SKILL.md",
+  "source_url": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/swarm/SKILL.md",
+  "trust_level": "community",
+  "verdict": "safe",
+  "findings": [],
+  "rules": [],
+  "scanned_at": "2026-11-25T00:03:47.373121+00:00",
+  "summary": "swarm: clean scan, no threats detected",
+  "fresh": true
+}

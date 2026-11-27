@@ -1,0 +1,13 @@
+{
+  "bundle_hash": "sha256:cd513b7dd68e1ad530d2ee96c2ae2b818ef5c4283266394bf8d83286dd71034b",
+  "scanner_version": "skills-guard-v16",
+  "source": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/principle-make-operations-idempotent/SKILL.md",
+  "source_url": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/principle-make-operations-idempotent/SKILL.md",
+  "trust_level": "community",
+  "verdict": "safe",
+  "findings": [],
+  "rules": [],
+  "scanned_at": "2026-11-25T00:03:45.970643+00:00",
+  "summary": "principle-make-operations-idempotent: clean scan, no threats detected",
+  "fresh": true
+}

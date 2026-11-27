@@ -4110,20 +4110,79 @@
       "source": "official",
       "identifier": "official/mlops/research/dspy",
       "trust_level": "builtin",
-      "scan_verdict": "backfilled",
-      "content_hash": "sha256:bbbe1148d27953a8",
+      "scan_verdict": "safe",
+      "content_hash": "sha256:8bc03751aa702d92",
       "install_path": "mlops/research/dspy",
       "files": [
         "SKILL.md",
         "references/examples.md",
-        "references/modules.md",
-        "references/optimizers.md"
+        "references/optimizers.md",
+        "references/modules.md"
       ],
-      "metadata": {
-        "backfilled_from": "optional-skills"
+      "metadata": {},
+      "scan_provenance": {
+        "bundle_hash": "sha256:8bc03751aa702d9283f59bbc8bf6bb52f18cf4cda7c11f4a9e433e9b4f80f9d8",
+        "scanner_version": "skills-guard-v16",
+        "source": "official",
+        "source_url": "official/mlops/research/dspy",
+        "trust_level": "builtin",
+        "verdict": "safe",
+        "findings": [
+          {
+            "pattern_id": "unpinned_pip_install",
+            "severity": "medium",
+            "category": "supply_chain",
+            "file": "SKILL.md",
+            "line": 33,
+            "match": "pip install dspy",
+            "description": "pip install without version pinning"
+          },
+          {
+            "pattern_id": "unpinned_pip_install",
+            "severity": "medium",
+            "category": "supply_chain",
+            "file": "SKILL.md",
+            "line": 36,
+            "match": "pip install git+https://github.com/stanfordnlp/dspy.git",
+            "description": "pip install without version pinning"
+          },
+          {
+            "pattern_id": "unpinned_pip_install",
+            "severity": "medium",
+            "category": "supply_chain",
+            "file": "SKILL.md",
+            "line": 39,
+            "match": "pip install dspy[openai]        # OpenAI",
+            "description": "pip install without version pinning"
+          },
+          {
+            "pattern_id": "unpinned_pip_install",
+            "severity": "medium",
+            "category": "supply_chain",
+            "file": "SKILL.md",
+            "line": 40,
+            "match": "pip install dspy[anthropic]     # Anthropic Claude",
+            "description": "pip install without version pinning"
+          },
+          {
+            "pattern_id": "unpinned_pip_install",
+            "severity": "medium",
+            "category": "supply_chain",
+            "file": "SKILL.md",
+            "line": 41,
+            "match": "pip install dspy[all]           # All providers",
+            "description": "pip install without version pinning"
+          }
+        ],
+        "rules": [
+          "unpinned_pip_install"
+        ],
+        "scanned_at": "2026-11-25T00:03:43.348964+00:00",
+        "summary": "dspy: safe — 5 finding(s) in supply_chain",
+        "fresh": true
       },
-      "installed_at": "2026-06-05T02:12:04.941332+00:00",
-      "updated_at": "2026-06-05T02:12:04.941332+00:00"
+      "installed_at": "2026-11-25T00:03:43.354835+00:00",
+      "updated_at": "2026-11-25T00:03:43.354835+00:00"
     },
     "antigravity-cli": {
       "source": "official",
@@ -4170,7 +4229,7 @@
       "identifier": "official/creative/comfyui",
       "trust_level": "builtin",
       "scan_verdict": "dangerous",
-      "content_hash": "sha256:bbd628b97dbb7255",
+      "content_hash": "sha256:38f3caef8959b019",
       "install_path": "creative/comfyui",
       "files": [
         "SKILL.md",
@@ -4209,12 +4268,12 @@
       ],
       "metadata": {},
       "scan_provenance": {
-        "bundle_hash": "sha256:bbd628b97dbb72552c188ab3dbc19735f99b9cf971ba2717eff9c7fbb51397cb",
-        "scanner_version": "skills-guard-v10",
+        "bundle_hash": "sha256:38f3caef8959b01915b73c0df57bb0003e0e5b8cef103046c59e2ed5da6b19c9",
+        "scanner_version": "skills-guard-v16",
         "source": "official",
         "source_url": "official/creative/comfyui",
-        "verdict": "dangerous",
         "trust_level": "builtin",
+        "verdict": "dangerous",
         "findings": [
           {
             "pattern_id": "hardcoded_ip_port",
@@ -4734,16 +4793,34 @@
             "severity": "medium",
             "category": "supply_chain",
             "file": "scripts/ws_monitor.py",
+            "line": 24,
+            "match": "Requires: websocket-client (`pip install websocket-client`).",
+            "description": "pip install without version pinning"
+          },
+          {
+            "pattern_id": "unpinned_pip_install",
+            "severity": "medium",
+            "category": "supply_chain",
+            "file": "scripts/ws_monitor.py",
             "line": 130,
             "match": "\"install\": \"pip install websocket-client\",",
             "description": "pip install without version pinning"
+          },
+          {
+            "pattern_id": "python_os_environ",
+            "severity": "high",
+            "category": "exfiltration",
+            "file": "scripts/auto_fix_deps.py",
+            "line": 71,
+            "match": "env = {k: v for k, v in os.environ.items() if k not in _TOKEN_HOSTS}",
+            "description": "accesses os.environ outside comments/docstrings (potential env dump)"
           },
           {
             "pattern_id": "python_subprocess",
             "severity": "medium",
             "category": "execution",
             "file": "scripts/auto_fix_deps.py",
-            "line": 55,
+            "line": 74,
             "match": "proc = subprocess.run(cmd, capture_output=True, text=True, encoding='utf-8', errors='replace',",
             "description": "Python subprocess execution"
           },
@@ -4752,7 +4829,7 @@
             "severity": "medium",
             "category": "supply_chain",
             "file": "scripts/auto_fix_deps.py",
-            "line": 131,
+            "line": 173,
             "match": "\"reason\": \"comfy-cli not on PATH; install with `pip install comfy-cli` or `pipx install comfy-cli`\",",
             "description": "pip install without version pinning"
           },
@@ -4772,16 +4849,17 @@
           "git_clone",
           "hardcoded_ip_port",
           "python_environ_get_secret",
+          "python_os_environ",
           "python_subprocess",
           "system_passwd_access",
           "unpinned_pip_install"
         ],
-        "scanned_at": "2026-11-04T23:11:14.385034+00:00",
-        "summary": "comfyui: dangerous — 61 finding(s) in execution, exfiltration, network, obfuscation, supply_chain, traversal",
+        "scanned_at": "2026-11-25T00:03:44.028309+00:00",
+        "summary": "comfyui: dangerous — 63 finding(s) in execution, exfiltration, network, obfuscation, supply_chain, traversal",
         "fresh": true
       },
-      "installed_at": "2026-11-04T23:11:14.401511+00:00",
-      "updated_at": "2026-11-04T23:11:14.401511+00:00"
+      "installed_at": "2026-11-25T00:03:44.039006+00:00",
+      "updated_at": "2026-11-25T00:03:44.039006+00:00"
     },
     "rss-feeds": {
       "source": "official",
@@ -4855,11 +4933,10 @@
       "identifier": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/poteto-mode/SKILL.md",
       "trust_level": "community",
       "scan_verdict": "safe",
-      "content_hash": "sha256:d5f4a13340187929",
+      "content_hash": "sha256:fc2c323d1611e95b",
       "install_path": "poteto-mode",
       "files": [
-        "SKILL.md",
-        "references/bugbot-triage.md"
+        "SKILL.md"
       ],
       "metadata": {
         "url": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/poteto-mode/SKILL.md",
@@ -4867,33 +4944,30 @@
         "awaiting_name": false
       },
       "scan_provenance": {
-        "bundle_hash": "sha256:d5f4a13340187929d45762c1e17c7b99546b6fb7d211e882cc4a079baacc12fa",
-        "scanner_version": "skills-guard-v10",
+        "bundle_hash": "sha256:fc2c323d1611e95b26bdfd619899d47893a6c8af7587f7b2b7a4a225a1b6e0f5",
+        "scanner_version": "skills-guard-v16",
         "source": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/poteto-mode/SKILL.md",
         "source_url": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/poteto-mode/SKILL.md",
-        "verdict": "safe",
         "trust_level": "community",
+        "verdict": "safe",
         "findings": [],
         "rules": [],
-        "scanned_at": "2026-11-01T06:05:15.486697+00:00",
+        "scanned_at": "2026-11-25T00:03:44.163275+00:00",
         "summary": "poteto-mode: clean scan, no threats detected",
         "fresh": true
       },
-      "installed_at": "2026-11-01T06:05:15.503446+00:00",
-      "updated_at": "2026-11-01T06:05:15.503446+00:00"
+      "installed_at": "2026-11-25T00:03:44.166561+00:00",
+      "updated_at": "2026-11-25T00:03:44.166561+00:00"
     },
     "architect": {
       "source": "url",
       "identifier": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/architect/SKILL.md",
       "trust_level": "community",
       "scan_verdict": "safe",
-      "content_hash": "sha256:aaf0af0b890ecbd1",
+      "content_hash": "sha256:28cdba38b4cb7ac4",
       "install_path": "architect",
       "files": [
-        "SKILL.md",
-        "references/design-red-flags.md",
-        "references/rationale-template.md",
-        "references/runner-prompt.md"
+        "SKILL.md"
       ],
       "metadata": {
         "url": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/architect/SKILL.md",
@@ -4901,27 +4975,27 @@
         "awaiting_name": false
       },
       "scan_provenance": {
-        "bundle_hash": "sha256:aaf0af0b890ecbd10f7ef3a050291fa1f64ca5bfe117efae8bb7c92632325175",
-        "scanner_version": "skills-guard-v10",
+        "bundle_hash": "sha256:28cdba38b4cb7ac4c90d91767e76499fef9ccbc0900f5787f6c8bf5d3e631943",
+        "scanner_version": "skills-guard-v16",
         "source": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/architect/SKILL.md",
         "source_url": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/architect/SKILL.md",
-        "verdict": "safe",
         "trust_level": "community",
+        "verdict": "safe",
         "findings": [],
         "rules": [],
-        "scanned_at": "2026-10-26T23:10:16.784171+00:00",
+        "scanned_at": "2026-11-25T00:03:44.255305+00:00",
         "summary": "architect: clean scan, no threats detected",
         "fresh": true
       },
-      "installed_at": "2026-10-26T23:10:16.787740+00:00",
-      "updated_at": "2026-10-26T23:10:16.787740+00:00"
+      "installed_at": "2026-11-25T00:03:44.258545+00:00",
+      "updated_at": "2026-11-25T00:03:44.258545+00:00"
     },
     "arena": {
       "source": "url",
       "identifier": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/arena/SKILL.md",
       "trust_level": "community",
       "scan_verdict": "safe",
-      "content_hash": "sha256:5b675477b97a131c",
+      "content_hash": "sha256:9509b2aaa9fe83aa",
       "install_path": "arena",
       "files": [
         "SKILL.md"
@@ -4932,27 +5006,27 @@
         "awaiting_name": false
       },
       "scan_provenance": {
-        "bundle_hash": "sha256:5b675477b97a131c53458e3b4a36f1b86fc3e73abc71f047d5c5c8f272b5300d",
-        "scanner_version": "skills-guard-v10",
+        "bundle_hash": "sha256:9509b2aaa9fe83aa567ac30919d6b580ab771f9ea49527224025df96d78f7a1d",
+        "scanner_version": "skills-guard-v16",
         "source": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/arena/SKILL.md",
         "source_url": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/arena/SKILL.md",
         "trust_level": "community",
         "verdict": "safe",
         "findings": [],
         "rules": [],
-        "scanned_at": "2026-11-12T11:50:20.720360+00:00",
+        "scanned_at": "2026-11-25T00:03:44.349594+00:00",
         "summary": "arena: clean scan, no threats detected",
         "fresh": true
       },
-      "installed_at": "2026-11-12T11:50:20.737597+00:00",
-      "updated_at": "2026-11-12T11:50:20.737597+00:00"
+      "installed_at": "2026-11-25T00:03:44.352018+00:00",
+      "updated_at": "2026-11-25T00:03:44.352018+00:00"
     },
     "automate-me": {
       "source": "url",
       "identifier": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/automate-me/SKILL.md",
       "trust_level": "community",
       "scan_verdict": "safe",
-      "content_hash": "sha256:4b2d783db6fa57a7",
+      "content_hash": "sha256:591da1fc17e82b4b",
       "install_path": "automate-me",
       "files": [
         "SKILL.md"
@@ -4963,27 +5037,27 @@
         "awaiting_name": false
       },
       "scan_provenance": {
-        "bundle_hash": "sha256:4b2d783db6fa57a7c3c407ed0d122ec64c3e54b913e001195e2a9c670b4bd166",
-        "scanner_version": "skills-guard-v10",
+        "bundle_hash": "sha256:591da1fc17e82b4bc7d44fdef61f2337c6942eeb4be607d6537de733a9344ba5",
+        "scanner_version": "skills-guard-v16",
         "source": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/automate-me/SKILL.md",
         "source_url": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/automate-me/SKILL.md",
-        "verdict": "safe",
         "trust_level": "community",
+        "verdict": "safe",
         "findings": [],
         "rules": [],
-        "scanned_at": "2026-10-18T22:40:09.829224+00:00",
+        "scanned_at": "2026-11-25T00:03:44.445519+00:00",
         "summary": "automate-me: clean scan, no threats detected",
         "fresh": true
       },
-      "installed_at": "2026-10-18T22:40:09.831345+00:00",
-      "updated_at": "2026-10-18T22:40:09.831345+00:00"
+      "installed_at": "2026-11-25T00:03:44.448513+00:00",
+      "updated_at": "2026-11-25T00:03:44.448513+00:00"
     },
     "benchmark-checklist": {
       "source": "url",
       "identifier": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/benchmark-checklist/SKILL.md",
       "trust_level": "community",
       "scan_verdict": "safe",
-      "content_hash": "sha256:40d8c4cf298c3370",
+      "content_hash": "sha256:24fface1b6afc507",
       "install_path": "benchmark-checklist",
       "files": [
         "SKILL.md"
@@ -4994,27 +5068,27 @@
         "awaiting_name": false
       },
       "scan_provenance": {
-        "bundle_hash": "sha256:40d8c4cf298c337050af75a989c1f704e68fbe06ac4539931f364da02ff280ca",
-        "scanner_version": "skills-guard-v10",
+        "bundle_hash": "sha256:24fface1b6afc5077fd61c918a58353c8c9c62fc55337ae22ab173bb1dfb72ea",
+        "scanner_version": "skills-guard-v16",
         "source": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/benchmark-checklist/SKILL.md",
         "source_url": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/benchmark-checklist/SKILL.md",
-        "verdict": "safe",
         "trust_level": "community",
+        "verdict": "safe",
         "findings": [],
         "rules": [],
-        "scanned_at": "2026-10-15T12:28:17.811594+00:00",
+        "scanned_at": "2026-11-25T00:03:44.625596+00:00",
         "summary": "benchmark-checklist: clean scan, no threats detected",
         "fresh": true
       },
-      "installed_at": "2026-10-15T12:28:17.820132+00:00",
-      "updated_at": "2026-10-15T12:28:17.820132+00:00"
+      "installed_at": "2026-11-25T00:03:44.628533+00:00",
+      "updated_at": "2026-11-25T00:03:44.628533+00:00"
     },
     "blast-radius": {
       "source": "url",
       "identifier": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/blast-radius/SKILL.md",
       "trust_level": "community",
       "scan_verdict": "safe",
-      "content_hash": "sha256:0d2dcc8c9e4dd36e",
+      "content_hash": "sha256:2e0aad8f34cc3567",
       "install_path": "blast-radius",
       "files": [
         "SKILL.md"
@@ -5025,20 +5099,20 @@
         "awaiting_name": false
       },
       "scan_provenance": {
-        "bundle_hash": "sha256:0d2dcc8c9e4dd36ec6e554ed061dc8fa7df9e78febe807740c54cfec338d3551",
-        "scanner_version": "skills-guard-v10",
+        "bundle_hash": "sha256:2e0aad8f34cc3567dd684ba0d6aed918321cd2527887d95240b663444c49c2c7",
+        "scanner_version": "skills-guard-v16",
         "source": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/blast-radius/SKILL.md",
         "source_url": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/blast-radius/SKILL.md",
-        "verdict": "safe",
         "trust_level": "community",
+        "verdict": "safe",
         "findings": [],
         "rules": [],
-        "scanned_at": "2026-10-15T12:28:26.950754+00:00",
+        "scanned_at": "2026-11-25T00:03:44.718004+00:00",
         "summary": "blast-radius: clean scan, no threats detected",
         "fresh": true
       },
-      "installed_at": "2026-10-15T12:28:26.958969+00:00",
-      "updated_at": "2026-10-15T12:28:26.958969+00:00"
+      "installed_at": "2026-11-25T00:03:44.721147+00:00",
+      "updated_at": "2026-11-25T00:03:44.721147+00:00"
     },
     "bro": {
       "source": "url",
@@ -5138,7 +5212,7 @@
       "identifier": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/figure-it-out/SKILL.md",
       "trust_level": "community",
       "scan_verdict": "safe",
-      "content_hash": "sha256:01113f790153d5ba",
+      "content_hash": "sha256:ae083ac69ad7c04c",
       "install_path": "figure-it-out",
       "files": [
         "SKILL.md"
@@ -5149,32 +5223,30 @@
         "awaiting_name": false
       },
       "scan_provenance": {
-        "bundle_hash": "sha256:01113f790153d5ba476707d142997493aea4031b6bac86bf2f4eb507eb5e6621",
-        "scanner_version": "skills-guard-v10",
+        "bundle_hash": "sha256:ae083ac69ad7c04c8c5424aa1b3ac694ef5b21b028d871fbd15e63823788a4c3",
+        "scanner_version": "skills-guard-v16",
         "source": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/figure-it-out/SKILL.md",
         "source_url": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/figure-it-out/SKILL.md",
-        "verdict": "safe",
         "trust_level": "community",
+        "verdict": "safe",
         "findings": [],
         "rules": [],
-        "scanned_at": "2026-10-18T22:40:10.002551+00:00",
+        "scanned_at": "2026-11-25T00:03:44.813853+00:00",
         "summary": "figure-it-out: clean scan, no threats detected",
         "fresh": true
       },
-      "installed_at": "2026-10-18T22:40:10.004785+00:00",
-      "updated_at": "2026-10-18T22:40:10.004785+00:00"
+      "installed_at": "2026-11-25T00:03:44.817117+00:00",
+      "updated_at": "2026-11-25T00:03:44.817117+00:00"
     },
     "how": {
       "source": "url",
       "identifier": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/how/SKILL.md",
       "trust_level": "community",
       "scan_verdict": "safe",
-      "content_hash": "sha256:f831070788fc001b",
+      "content_hash": "sha256:fd39c5a2f562b78f",
       "install_path": "how",
       "files": [
-        "SKILL.md",
-        "references/explainer-prompt.md",
-        "references/explorer-prompt.md"
+        "SKILL.md"
       ],
       "metadata": {
         "url": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/how/SKILL.md",
@@ -5182,20 +5254,20 @@
         "awaiting_name": false
       },
       "scan_provenance": {
-        "bundle_hash": "sha256:f831070788fc001b6687717bc906037f44a6bf57041c6321c4f18f09b3831ffd",
-        "scanner_version": "skills-guard-v10",
+        "bundle_hash": "sha256:fd39c5a2f562b78f6c524543d8cef5c6786b2f0226987cf54ca5d5fd446340f1",
+        "scanner_version": "skills-guard-v16",
         "source": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/how/SKILL.md",
         "source_url": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/how/SKILL.md",
-        "verdict": "safe",
         "trust_level": "community",
+        "verdict": "safe",
         "findings": [],
         "rules": [],
-        "scanned_at": "2026-10-26T23:10:16.981526+00:00",
+        "scanned_at": "2026-11-25T00:03:44.904415+00:00",
         "summary": "how: clean scan, no threats detected",
         "fresh": true
       },
-      "installed_at": "2026-10-26T23:10:16.984191+00:00",
-      "updated_at": "2026-10-26T23:10:16.984191+00:00"
+      "installed_at": "2026-11-25T00:03:44.908557+00:00",
+      "updated_at": "2026-11-25T00:03:44.908557+00:00"
     },
     "in-your-own-words": {
       "source": "url",
@@ -5326,7 +5398,7 @@
       "identifier": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/no-comments/SKILL.md",
       "trust_level": "community",
       "scan_verdict": "safe",
-      "content_hash": "sha256:94c8a9e40a4c2312",
+      "content_hash": "sha256:33c3e0ddeca2c635",
       "install_path": "no-comments",
       "files": [
         "SKILL.md",
@@ -5338,27 +5410,27 @@
         "awaiting_name": false
       },
       "scan_provenance": {
-        "bundle_hash": "sha256:94c8a9e40a4c2312e8b8efd9325a42b96b251a1281d0c6406b474e88ef8695be",
-        "scanner_version": "skills-guard-v10",
+        "bundle_hash": "sha256:33c3e0ddeca2c635e0a3e0fe6e947fcbd3f9ce3bef2d5e28eab5541b3cc573f7",
+        "scanner_version": "skills-guard-v16",
         "source": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/no-comments/SKILL.md",
         "source_url": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/no-comments/SKILL.md",
-        "verdict": "safe",
         "trust_level": "community",
+        "verdict": "safe",
         "findings": [],
         "rules": [],
-        "scanned_at": "2026-10-26T23:10:17.356780+00:00",
+        "scanned_at": "2026-11-25T00:03:45.008334+00:00",
         "summary": "no-comments: clean scan, no threats detected",
         "fresh": true
       },
-      "installed_at": "2026-10-26T23:10:17.360034+00:00",
-      "updated_at": "2026-10-26T23:10:17.360034+00:00"
+      "installed_at": "2026-11-25T00:03:45.010912+00:00",
+      "updated_at": "2026-11-25T00:03:45.010912+00:00"
     },
     "poteto-help": {
       "source": "url",
       "identifier": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/poteto-help/SKILL.md",
       "trust_level": "community",
       "scan_verdict": "safe",
-      "content_hash": "sha256:0eaa604b43c29474",
+      "content_hash": "sha256:6b12379308942520",
       "install_path": "poteto-help",
       "files": [
         "SKILL.md",
@@ -5371,27 +5443,27 @@
         "awaiting_name": false
       },
       "scan_provenance": {
-        "bundle_hash": "sha256:0eaa604b43c2947444bbdd5c02c6428297692245bf8aa045b1b6f2d4a6ac7469",
-        "scanner_version": "skills-guard-v10",
+        "bundle_hash": "sha256:6b12379308942520f33e4ccac6700e5a0cd1202332f40f940fd7fcd36396730c",
+        "scanner_version": "skills-guard-v16",
         "source": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/poteto-help/SKILL.md",
         "source_url": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/poteto-help/SKILL.md",
-        "verdict": "safe",
         "trust_level": "community",
+        "verdict": "safe",
         "findings": [],
         "rules": [],
-        "scanned_at": "2026-11-01T06:05:16.142352+00:00",
+        "scanned_at": "2026-11-25T00:03:45.253461+00:00",
         "summary": "poteto-help: clean scan, no threats detected",
         "fresh": true
       },
-      "installed_at": "2026-11-01T06:05:16.145373+00:00",
-      "updated_at": "2026-11-01T06:05:16.145373+00:00"
+      "installed_at": "2026-11-25T00:03:45.256739+00:00",
+      "updated_at": "2026-11-25T00:03:45.256739+00:00"
     },
     "principle-attack-the-premise": {
       "source": "url",
       "identifier": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/principle-attack-the-premise/SKILL.md",
       "trust_level": "community",
       "scan_verdict": "safe",
-      "content_hash": "sha256:796880c3c1bb9251",
+      "content_hash": "sha256:8f11f633c81fb657",
       "install_path": "principle-attack-the-premise",
       "files": [
         "SKILL.md"
@@ -5402,27 +5474,27 @@
         "awaiting_name": false
       },
       "scan_provenance": {
-        "bundle_hash": "sha256:796880c3c1bb92510bab64b66c2cc721945dc91ed1a3ea73a17f4c074b7ec122",
-        "scanner_version": "skills-guard-v10",
+        "bundle_hash": "sha256:8f11f633c81fb657ecff352c1b7f5316e09acd33d91d35c020cd1794fc88f4f9",
+        "scanner_version": "skills-guard-v16",
         "source": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/principle-attack-the-premise/SKILL.md",
         "source_url": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/principle-attack-the-premise/SKILL.md",
-        "verdict": "safe",
         "trust_level": "community",
+        "verdict": "safe",
         "findings": [],
         "rules": [],
-        "scanned_at": "2026-10-18T22:40:10.853678+00:00",
+        "scanned_at": "2026-11-25T00:03:45.340563+00:00",
         "summary": "principle-attack-the-premise: clean scan, no threats detected",
         "fresh": true
       },
-      "installed_at": "2026-10-18T22:40:10.855863+00:00",
-      "updated_at": "2026-10-18T22:40:10.855863+00:00"
+      "installed_at": "2026-11-25T00:03:45.343315+00:00",
+      "updated_at": "2026-11-25T00:03:45.343315+00:00"
     },
     "principle-boundary-discipline": {
       "source": "url",
       "identifier": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/principle-boundary-discipline/SKILL.md",
       "trust_level": "community",
       "scan_verdict": "safe",
-      "content_hash": "sha256:46df6c0c82086551",
+      "content_hash": "sha256:c0eec8a33ce2ccd7",
       "install_path": "principle-boundary-discipline",
       "files": [
         "SKILL.md"
@@ -5433,27 +5505,27 @@
         "awaiting_name": false
       },
       "scan_provenance": {
-        "bundle_hash": "sha256:46df6c0c82086551cafc201d375c5c6539f76a8c0b33136edffe0928d38d632e",
-        "scanner_version": "skills-guard-v10",
+        "bundle_hash": "sha256:c0eec8a33ce2ccd7214d0ee5188530ba1d888a3dc08dc89c3028b2099c378e09",
+        "scanner_version": "skills-guard-v16",
         "source": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/principle-boundary-discipline/SKILL.md",
         "source_url": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/principle-boundary-discipline/SKILL.md",
-        "verdict": "safe",
         "trust_level": "community",
+        "verdict": "safe",
         "findings": [],
         "rules": [],
-        "scanned_at": "2026-10-15T12:30:34.915044+00:00",
+        "scanned_at": "2026-11-25T00:03:45.434023+00:00",
         "summary": "principle-boundary-discipline: clean scan, no threats detected",
         "fresh": true
       },
-      "installed_at": "2026-10-15T12:30:34.925492+00:00",
-      "updated_at": "2026-10-15T12:30:34.925492+00:00"
+      "installed_at": "2026-11-25T00:03:45.437296+00:00",
+      "updated_at": "2026-11-25T00:03:45.437296+00:00"
     },
     "principle-build-the-lever": {
       "source": "url",
       "identifier": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/principle-build-the-lever/SKILL.md",
       "trust_level": "community",
       "scan_verdict": "safe",
-      "content_hash": "sha256:b473116709716e0f",
+      "content_hash": "sha256:bcbd0a9dd1e58216",
       "install_path": "principle-build-the-lever",
       "files": [
         "SKILL.md"
@@ -5464,20 +5536,20 @@
         "awaiting_name": false
       },
       "scan_provenance": {
-        "bundle_hash": "sha256:b473116709716e0f9d30a38af58d6dc6ee9398b414ce56f219b0d269b720101a",
-        "scanner_version": "skills-guard-v10",
+        "bundle_hash": "sha256:bcbd0a9dd1e58216db268113f52c740b901514a8172151a53b3e75ca66f3540b",
+        "scanner_version": "skills-guard-v16",
         "source": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/principle-build-the-lever/SKILL.md",
         "source_url": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/principle-build-the-lever/SKILL.md",
-        "verdict": "safe",
         "trust_level": "community",
+        "verdict": "safe",
         "findings": [],
         "rules": [],
-        "scanned_at": "2026-10-15T12:30:44.324307+00:00",
+        "scanned_at": "2026-11-25T00:03:45.523964+00:00",
         "summary": "principle-build-the-lever: clean scan, no threats detected",
         "fresh": true
       },
-      "installed_at": "2026-10-15T12:30:44.331996+00:00",
-      "updated_at": "2026-10-15T12:30:44.331996+00:00"
+      "installed_at": "2026-11-25T00:03:45.526647+00:00",
+      "updated_at": "2026-11-25T00:03:45.526647+00:00"
     },
     "principle-encode-lessons-in-structure": {
       "source": "url",
@@ -5577,7 +5649,7 @@
       "identifier": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/principle-explain-the-number/SKILL.md",
       "trust_level": "community",
       "scan_verdict": "safe",
-      "content_hash": "sha256:cceac2c43431c5e3",
+      "content_hash": "sha256:1f558abd535a3188",
       "install_path": "principle-explain-the-number",
       "files": [
         "SKILL.md"
@@ -5588,27 +5660,27 @@
         "awaiting_name": false
       },
       "scan_provenance": {
-        "bundle_hash": "sha256:cceac2c43431c5e3b2342ed088afc6c3c7794da5e374252654db79b85ea2bffd",
-        "scanner_version": "skills-guard-v10",
+        "bundle_hash": "sha256:1f558abd535a3188495f08772bf67a4cc182a6fa3b5a603d738368a00aaf1607",
+        "scanner_version": "skills-guard-v16",
         "source": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/principle-explain-the-number/SKILL.md",
         "source_url": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/principle-explain-the-number/SKILL.md",
-        "verdict": "safe",
         "trust_level": "community",
+        "verdict": "safe",
         "findings": [],
         "rules": [],
-        "scanned_at": "2026-11-01T06:05:16.226766+00:00",
+        "scanned_at": "2026-11-25T00:03:45.692543+00:00",
         "summary": "principle-explain-the-number: clean scan, no threats detected",
         "fresh": true
       },
-      "installed_at": "2026-11-01T06:05:16.229297+00:00",
-      "updated_at": "2026-11-01T06:05:16.229297+00:00"
+      "installed_at": "2026-11-25T00:03:45.697334+00:00",
+      "updated_at": "2026-11-25T00:03:45.697334+00:00"
     },
     "principle-fix-root-causes": {
       "source": "url",
       "identifier": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/principle-fix-root-causes/SKILL.md",
       "trust_level": "community",
       "scan_verdict": "safe",
-      "content_hash": "sha256:f3dd61ff3108a4cb",
+      "content_hash": "sha256:12bfb62ad228378f",
       "install_path": "principle-fix-root-causes",
       "files": [
         "SKILL.md"
@@ -5619,27 +5691,27 @@
         "awaiting_name": false
       },
       "scan_provenance": {
-        "bundle_hash": "sha256:f3dd61ff3108a4cb88410445cf1d9901bf3775f23e8d30afa6d646b46fa89823",
-        "scanner_version": "skills-guard-v10",
+        "bundle_hash": "sha256:12bfb62ad228378fb0ff884eac267c154b0413deb87ecf3abb230ce1ee1e08cb",
+        "scanner_version": "skills-guard-v16",
         "source": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/principle-fix-root-causes/SKILL.md",
         "source_url": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/principle-fix-root-causes/SKILL.md",
-        "verdict": "safe",
         "trust_level": "community",
+        "verdict": "safe",
         "findings": [],
         "rules": [],
-        "scanned_at": "2026-10-18T22:40:10.939170+00:00",
+        "scanned_at": "2026-11-25T00:03:45.793594+00:00",
         "summary": "principle-fix-root-causes: clean scan, no threats detected",
         "fresh": true
       },
-      "installed_at": "2026-10-18T22:40:10.941410+00:00",
-      "updated_at": "2026-10-18T22:40:10.941410+00:00"
+      "installed_at": "2026-11-25T00:03:45.796634+00:00",
+      "updated_at": "2026-11-25T00:03:45.796634+00:00"
     },
     "principle-foundational-thinking": {
       "source": "url",
       "identifier": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/principle-foundational-thinking/SKILL.md",
       "trust_level": "community",
       "scan_verdict": "safe",
-      "content_hash": "sha256:fec4fea0a5c8fd83",
+      "content_hash": "sha256:6d8389590ef95161",
       "install_path": "principle-foundational-thinking",
       "files": [
         "SKILL.md"
@@ -5650,20 +5722,20 @@
         "awaiting_name": false
       },
       "scan_provenance": {
-        "bundle_hash": "sha256:fec4fea0a5c8fd83544f5dc7116e7dcbe40425b5122cc3573c821588320e847c",
-        "scanner_version": "skills-guard-v10",
+        "bundle_hash": "sha256:6d8389590ef9516157c253eddecb90a476e60f001a4215c32598c4874335829c",
+        "scanner_version": "skills-guard-v16",
         "source": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/principle-foundational-thinking/SKILL.md",
         "source_url": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/principle-foundational-thinking/SKILL.md",
-        "verdict": "safe",
         "trust_level": "community",
+        "verdict": "safe",
         "findings": [],
         "rules": [],
-        "scanned_at": "2026-10-15T12:31:38.498111+00:00",
+        "scanned_at": "2026-11-25T00:03:45.884058+00:00",
         "summary": "principle-foundational-thinking: clean scan, no threats detected",
         "fresh": true
       },
-      "installed_at": "2026-10-15T12:31:38.509514+00:00",
-      "updated_at": "2026-10-15T12:31:38.509514+00:00"
+      "installed_at": "2026-11-25T00:03:45.887912+00:00",
+      "updated_at": "2026-11-25T00:03:45.887912+00:00"
     },
     "principle-guard-the-context-window": {
       "source": "url",
@@ -5732,7 +5804,7 @@
       "identifier": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/principle-make-operations-idempotent/SKILL.md",
       "trust_level": "community",
       "scan_verdict": "safe",
-      "content_hash": "sha256:99df395fb125d41c",
+      "content_hash": "sha256:cd513b7dd68e1ad5",
       "install_path": "principle-make-operations-idempotent",
       "files": [
         "SKILL.md"
@@ -5743,20 +5815,20 @@
         "awaiting_name": false
       },
       "scan_provenance": {
-        "bundle_hash": "sha256:99df395fb125d41c67bcdc42b99c42b677c98b094a3b4c355aad8f7ecdaea5ef",
-        "scanner_version": "skills-guard-v10",
+        "bundle_hash": "sha256:cd513b7dd68e1ad530d2ee96c2ae2b818ef5c4283266394bf8d83286dd71034b",
+        "scanner_version": "skills-guard-v16",
         "source": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/principle-make-operations-idempotent/SKILL.md",
         "source_url": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/principle-make-operations-idempotent/SKILL.md",
-        "verdict": "safe",
         "trust_level": "community",
+        "verdict": "safe",
         "findings": [],
         "rules": [],
-        "scanned_at": "2026-10-18T22:40:11.030724+00:00",
+        "scanned_at": "2026-11-25T00:03:45.970643+00:00",
         "summary": "principle-make-operations-idempotent: clean scan, no threats detected",
         "fresh": true
       },
-      "installed_at": "2026-10-18T22:40:11.033278+00:00",
-      "updated_at": "2026-10-18T22:40:11.033278+00:00"
+      "installed_at": "2026-11-25T00:03:45.973090+00:00",
+      "updated_at": "2026-11-25T00:03:45.973090+00:00"
     },
     "principle-migrate-callers-then-delete-legacy-apis": {
       "source": "url",
@@ -5794,7 +5866,7 @@
       "identifier": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/principle-minimize-reader-load/SKILL.md",
       "trust_level": "community",
       "scan_verdict": "safe",
-      "content_hash": "sha256:7e9974d075986c99",
+      "content_hash": "sha256:29d75d6d171ab0c3",
       "install_path": "principle-minimize-reader-load",
       "files": [
         "SKILL.md"
@@ -5805,27 +5877,27 @@
         "awaiting_name": false
       },
       "scan_provenance": {
-        "bundle_hash": "sha256:7e9974d075986c99add2618defc714fe78f9efe54c9464a6a7f83123e7785c52",
-        "scanner_version": "skills-guard-v10",
+        "bundle_hash": "sha256:29d75d6d171ab0c3dda77471c0a28678e5d3116dc1448cb91f5220a6439a4ab5",
+        "scanner_version": "skills-guard-v16",
         "source": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/principle-minimize-reader-load/SKILL.md",
         "source_url": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/principle-minimize-reader-load/SKILL.md",
-        "verdict": "safe",
         "trust_level": "community",
+        "verdict": "safe",
         "findings": [],
         "rules": [],
-        "scanned_at": "2026-10-15T12:32:22.146342+00:00",
+        "scanned_at": "2026-11-25T00:03:46.052669+00:00",
         "summary": "principle-minimize-reader-load: clean scan, no threats detected",
         "fresh": true
       },
-      "installed_at": "2026-10-15T12:32:22.156564+00:00",
-      "updated_at": "2026-10-15T12:32:22.156564+00:00"
+      "installed_at": "2026-11-25T00:03:46.055459+00:00",
+      "updated_at": "2026-11-25T00:03:46.055459+00:00"
     },
     "principle-model-the-domain": {
       "source": "url",
       "identifier": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/principle-model-the-domain/SKILL.md",
       "trust_level": "community",
       "scan_verdict": "safe",
-      "content_hash": "sha256:ff6bc78157b82991",
+      "content_hash": "sha256:12038c4a03d7019a",
       "install_path": "principle-model-the-domain",
       "files": [
         "SKILL.md"
@@ -5836,20 +5908,20 @@
         "awaiting_name": false
       },
       "scan_provenance": {
-        "bundle_hash": "sha256:ff6bc78157b82991efa0db4fd4547a51b5ad895809a897db79cf40599eed0185",
-        "scanner_version": "skills-guard-v10",
+        "bundle_hash": "sha256:12038c4a03d7019a7ebe54630134a30f7eb75e75b03078904602fd9ce413d13a",
+        "scanner_version": "skills-guard-v16",
         "source": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/principle-model-the-domain/SKILL.md",
         "source_url": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/principle-model-the-domain/SKILL.md",
-        "verdict": "safe",
         "trust_level": "community",
+        "verdict": "safe",
         "findings": [],
         "rules": [],
-        "scanned_at": "2026-10-15T12:32:31.373152+00:00",
+        "scanned_at": "2026-11-25T00:03:46.226524+00:00",
         "summary": "principle-model-the-domain: clean scan, no threats detected",
         "fresh": true
       },
-      "installed_at": "2026-10-15T12:32:31.383604+00:00",
-      "updated_at": "2026-10-15T12:32:31.383604+00:00"
+      "installed_at": "2026-11-25T00:03:46.230839+00:00",
+      "updated_at": "2026-11-25T00:03:46.230839+00:00"
     },
     "principle-never-block-on-the-human": {
       "source": "url",
@@ -5918,7 +5990,7 @@
       "identifier": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/principle-prove-it-works/SKILL.md",
       "trust_level": "community",
       "scan_verdict": "safe",
-      "content_hash": "sha256:414023ac58aec469",
+      "content_hash": "sha256:363d9af2b178bd17",
       "install_path": "principle-prove-it-works",
       "files": [
         "SKILL.md"
@@ -5929,20 +6001,20 @@
         "awaiting_name": false
       },
       "scan_provenance": {
-        "bundle_hash": "sha256:414023ac58aec4694179eac0dfe11bf40ea52c0f93518f6020770f294248edb2",
-        "scanner_version": "skills-guard-v10",
+        "bundle_hash": "sha256:363d9af2b178bd17d2d7716aa558b7d2dd11e45ebd8dd6df85206cba16480611",
+        "scanner_version": "skills-guard-v16",
         "source": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/principle-prove-it-works/SKILL.md",
         "source_url": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/principle-prove-it-works/SKILL.md",
-        "verdict": "safe",
         "trust_level": "community",
+        "verdict": "safe",
         "findings": [],
         "rules": [],
-        "scanned_at": "2026-10-15T12:32:57.304873+00:00",
+        "scanned_at": "2026-11-25T00:03:46.325800+00:00",
         "summary": "principle-prove-it-works: clean scan, no threats detected",
         "fresh": true
       },
-      "installed_at": "2026-10-15T12:32:57.315638+00:00",
-      "updated_at": "2026-10-15T12:32:57.315638+00:00"
+      "installed_at": "2026-11-25T00:03:46.329066+00:00",
+      "updated_at": "2026-11-25T00:03:46.329066+00:00"
     },
     "principle-redesign-from-first-principles": {
       "source": "url",
@@ -5980,7 +6052,7 @@
       "identifier": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/principle-separate-before-serializing-shared-state/SKILL.md",
       "trust_level": "community",
       "scan_verdict": "safe",
-      "content_hash": "sha256:b78e78e70a429c5f",
+      "content_hash": "sha256:fdbe36aee2eb3916",
       "install_path": "principle-separate-before-serializing-shared-state",
       "files": [
         "SKILL.md"
@@ -5991,27 +6063,27 @@
         "awaiting_name": false
       },
       "scan_provenance": {
-        "bundle_hash": "sha256:b78e78e70a429c5f6f4378c2316844f12a35e6a7c93c39ac68ba7d38c8517168",
-        "scanner_version": "skills-guard-v10",
+        "bundle_hash": "sha256:fdbe36aee2eb391608c21c52738bbe1b9e4880d054f13f0c688afabf749185b4",
+        "scanner_version": "skills-guard-v16",
         "source": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/principle-separate-before-serializing-shared-state/SKILL.md",
         "source_url": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/principle-separate-before-serializing-shared-state/SKILL.md",
-        "verdict": "safe",
         "trust_level": "community",
+        "verdict": "safe",
         "findings": [],
         "rules": [],
-        "scanned_at": "2026-10-15T12:33:14.682870+00:00",
+        "scanned_at": "2026-11-25T00:03:46.412130+00:00",
         "summary": "principle-separate-before-serializing-shared-state: clean scan, no threats detected",
         "fresh": true
       },
-      "installed_at": "2026-10-15T12:33:14.693662+00:00",
-      "updated_at": "2026-10-15T12:33:14.693662+00:00"
+      "installed_at": "2026-11-25T00:03:46.414833+00:00",
+      "updated_at": "2026-11-25T00:03:46.414833+00:00"
     },
     "principle-sequence-verifiable-units": {
       "source": "url",
       "identifier": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/principle-sequence-verifiable-units/SKILL.md",
       "trust_level": "community",
       "scan_verdict": "safe",
-      "content_hash": "sha256:848368f24231e2fe",
+      "content_hash": "sha256:65b88649dc4d6006",
       "install_path": "principle-sequence-verifiable-units",
       "files": [
         "SKILL.md"
@@ -6022,20 +6094,20 @@
         "awaiting_name": false
       },
       "scan_provenance": {
-        "bundle_hash": "sha256:848368f24231e2fed1740263b95f58b313eeb9cd6987927ff4c3ce6a78677968",
-        "scanner_version": "skills-guard-v10",
+        "bundle_hash": "sha256:65b88649dc4d60068ee6a7012e6d494a8930a8e1442625bfebd8570e95c5e43a",
+        "scanner_version": "skills-guard-v16",
         "source": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/principle-sequence-verifiable-units/SKILL.md",
         "source_url": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/principle-sequence-verifiable-units/SKILL.md",
-        "verdict": "safe",
         "trust_level": "community",
+        "verdict": "safe",
         "findings": [],
         "rules": [],
-        "scanned_at": "2026-10-15T12:33:24.227131+00:00",
+        "scanned_at": "2026-11-25T00:03:46.495845+00:00",
         "summary": "principle-sequence-verifiable-units: clean scan, no threats detected",
         "fresh": true
       },
-      "installed_at": "2026-10-15T12:33:24.236640+00:00",
-      "updated_at": "2026-10-15T12:33:24.236640+00:00"
+      "installed_at": "2026-11-25T00:03:46.498499+00:00",
+      "updated_at": "2026-11-25T00:03:46.498499+00:00"
     },
     "principle-subtract-before-you-add": {
       "source": "url",
@@ -6073,7 +6145,7 @@
       "identifier": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/principle-test-behavior-not-implementation/SKILL.md",
       "trust_level": "community",
       "scan_verdict": "safe",
-      "content_hash": "sha256:49e46ed5cad52506",
+      "content_hash": "sha256:1d14e1cfb1fcc8c6",
       "install_path": "principle-test-behavior-not-implementation",
       "files": [
         "SKILL.md"
@@ -6084,27 +6156,27 @@
         "awaiting_name": false
       },
       "scan_provenance": {
-        "bundle_hash": "sha256:49e46ed5cad525060729b85249120422848c279f50e81f02e749ac939e69e596",
-        "scanner_version": "skills-guard-v10",
+        "bundle_hash": "sha256:1d14e1cfb1fcc8c6180f000a1567a14f3bbecab94e783aafb42eb412fd509562",
+        "scanner_version": "skills-guard-v16",
         "source": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/principle-test-behavior-not-implementation/SKILL.md",
         "source_url": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/principle-test-behavior-not-implementation/SKILL.md",
-        "verdict": "safe",
         "trust_level": "community",
+        "verdict": "safe",
         "findings": [],
         "rules": [],
-        "scanned_at": "2026-10-18T22:40:11.113362+00:00",
+        "scanned_at": "2026-11-25T00:03:46.582881+00:00",
         "summary": "principle-test-behavior-not-implementation: clean scan, no threats detected",
         "fresh": true
       },
-      "installed_at": "2026-10-18T22:40:11.115571+00:00",
-      "updated_at": "2026-10-18T22:40:11.115571+00:00"
+      "installed_at": "2026-11-25T00:03:46.585069+00:00",
+      "updated_at": "2026-11-25T00:03:46.585069+00:00"
     },
     "principle-type-system-discipline": {
       "source": "url",
       "identifier": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/principle-type-system-discipline/SKILL.md",
       "trust_level": "community",
       "scan_verdict": "safe",
-      "content_hash": "sha256:741bd53ff1884595",
+      "content_hash": "sha256:8a2f4e802795aaf8",
       "install_path": "principle-type-system-discipline",
       "files": [
         "SKILL.md"
@@ -6115,27 +6187,27 @@
         "awaiting_name": false
       },
       "scan_provenance": {
-        "bundle_hash": "sha256:741bd53ff1884595925461dbad0a83357345efba81eef610646bd4f5fca338cb",
-        "scanner_version": "skills-guard-v10",
+        "bundle_hash": "sha256:8a2f4e802795aaf875c23f66eca672b374a413a2c3196c28cee2a27f253eeae1",
+        "scanner_version": "skills-guard-v16",
         "source": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/principle-type-system-discipline/SKILL.md",
         "source_url": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/principle-type-system-discipline/SKILL.md",
-        "verdict": "safe",
         "trust_level": "community",
+        "verdict": "safe",
         "findings": [],
         "rules": [],
-        "scanned_at": "2026-10-26T23:10:17.738039+00:00",
+        "scanned_at": "2026-11-25T00:03:46.752098+00:00",
         "summary": "principle-type-system-discipline: clean scan, no threats detected",
         "fresh": true
       },
-      "installed_at": "2026-10-26T23:10:17.740395+00:00",
-      "updated_at": "2026-10-26T23:10:17.740395+00:00"
+      "installed_at": "2026-11-25T00:03:46.755749+00:00",
+      "updated_at": "2026-11-25T00:03:46.755749+00:00"
     },
     "recall": {
       "source": "url",
       "identifier": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/recall/SKILL.md",
       "trust_level": "community",
       "scan_verdict": "safe",
-      "content_hash": "sha256:6860c20bd1cb05f2",
+      "content_hash": "sha256:9f15441ff18c8f30",
       "install_path": "recall",
       "files": [
         "SKILL.md"
@@ -6146,34 +6218,30 @@
         "awaiting_name": false
       },
       "scan_provenance": {
-        "bundle_hash": "sha256:6860c20bd1cb05f2ba898f4f45663c3e059d368748792443437ec90f75573b8d",
-        "scanner_version": "skills-guard-v10",
+        "bundle_hash": "sha256:9f15441ff18c8f306d1627322fbae5fe966f798ae81128ec25f2747dd87ee918",
+        "scanner_version": "skills-guard-v16",
         "source": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/recall/SKILL.md",
         "source_url": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/recall/SKILL.md",
-        "verdict": "safe",
         "trust_level": "community",
+        "verdict": "safe",
         "findings": [],
         "rules": [],
-        "scanned_at": "2026-10-18T22:40:11.291938+00:00",
+        "scanned_at": "2026-11-25T00:03:46.856102+00:00",
         "summary": "recall: clean scan, no threats detected",
         "fresh": true
       },
-      "installed_at": "2026-10-18T22:40:11.296570+00:00",
-      "updated_at": "2026-10-18T22:40:11.296570+00:00"
+      "installed_at": "2026-11-25T00:03:46.859274+00:00",
+      "updated_at": "2026-11-25T00:03:46.859274+00:00"
     },
     "reflect": {
       "source": "url",
       "identifier": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/reflect/SKILL.md",
       "trust_level": "community",
       "scan_verdict": "safe",
-      "content_hash": "sha256:eac22f782e5c4887",
+      "content_hash": "sha256:502abf1b0aeffed8",
       "install_path": "reflect",
       "files": [
-        "SKILL.md",
-        "references/divergent-reviewer.md",
-        "references/judgment-reviewer.md",
-        "references/synthesizer.md",
-        "references/tooling-reviewer.md"
+        "SKILL.md"
       ],
       "metadata": {
         "url": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/reflect/SKILL.md",
@@ -6181,27 +6249,27 @@
         "awaiting_name": false
       },
       "scan_provenance": {
-        "bundle_hash": "sha256:eac22f782e5c4887015c9508719999dac646b476c9d6aec39793fa94ad4f9e55",
-        "scanner_version": "skills-guard-v10",
+        "bundle_hash": "sha256:502abf1b0aeffed8f585b3aea848d6142f56b5a649d0c7896ff2c448de88cdd0",
+        "scanner_version": "skills-guard-v16",
         "source": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/reflect/SKILL.md",
         "source_url": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/reflect/SKILL.md",
-        "verdict": "safe",
         "trust_level": "community",
+        "verdict": "safe",
         "findings": [],
         "rules": [],
-        "scanned_at": "2026-10-26T23:10:17.929539+00:00",
+        "scanned_at": "2026-11-25T00:03:46.944290+00:00",
         "summary": "reflect: clean scan, no threats detected",
         "fresh": true
       },
-      "installed_at": "2026-10-26T23:10:17.932794+00:00",
-      "updated_at": "2026-10-26T23:10:17.932794+00:00"
+      "installed_at": "2026-11-25T00:03:46.947268+00:00",
+      "updated_at": "2026-11-25T00:03:46.947268+00:00"
     },
     "setup-pstack": {
       "source": "url",
       "identifier": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/setup-pstack/SKILL.md",
       "trust_level": "community",
       "scan_verdict": "safe",
-      "content_hash": "sha256:bfad801c473e124c",
+      "content_hash": "sha256:fa3724638c6af75a",
       "install_path": "setup-pstack",
       "files": [
         "SKILL.md"
@@ -6212,27 +6280,27 @@
         "awaiting_name": false
       },
       "scan_provenance": {
-        "bundle_hash": "sha256:bfad801c473e124cf4b8433d5a2ded837919a1f6095a3345d31c87ef2b182aa2",
-        "scanner_version": "skills-guard-v10",
+        "bundle_hash": "sha256:fa3724638c6af75a7d6da1fe126696627bf9e7ebbe932dd4c5cec47d56e5947a",
+        "scanner_version": "skills-guard-v16",
         "source": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/setup-pstack/SKILL.md",
         "source_url": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/setup-pstack/SKILL.md",
-        "verdict": "safe",
         "trust_level": "community",
+        "verdict": "safe",
         "findings": [],
         "rules": [],
-        "scanned_at": "2026-11-01T06:05:16.320094+00:00",
+        "scanned_at": "2026-11-25T00:03:47.043751+00:00",
         "summary": "setup-pstack: clean scan, no threats detected",
         "fresh": true
       },
-      "installed_at": "2026-11-01T06:05:16.322299+00:00",
-      "updated_at": "2026-11-01T06:05:16.322299+00:00"
+      "installed_at": "2026-11-25T00:03:47.046364+00:00",
+      "updated_at": "2026-11-25T00:03:47.046364+00:00"
     },
     "show-me-your-work": {
       "source": "url",
       "identifier": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/show-me-your-work/SKILL.md",
       "trust_level": "community",
       "scan_verdict": "safe",
-      "content_hash": "sha256:17b32ba5cfca5ce1",
+      "content_hash": "sha256:a33d5ba24d1e532d",
       "install_path": "show-me-your-work",
       "files": [
         "SKILL.md",
@@ -6245,27 +6313,27 @@
         "awaiting_name": false
       },
       "scan_provenance": {
-        "bundle_hash": "sha256:17b32ba5cfca5ce1f601ea9f2305d8391f7d4b97b208edebe7b41f58c9e73da1",
-        "scanner_version": "skills-guard-v10",
+        "bundle_hash": "sha256:a33d5ba24d1e532dd4c48a5681cc907e29532554b33cbdca82fd5fc9673cc126",
+        "scanner_version": "skills-guard-v16",
         "source": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/show-me-your-work/SKILL.md",
         "source_url": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/show-me-your-work/SKILL.md",
-        "verdict": "safe",
         "trust_level": "community",
+        "verdict": "safe",
         "findings": [],
         "rules": [],
-        "scanned_at": "2026-10-18T22:40:11.603576+00:00",
+        "scanned_at": "2026-11-25T00:03:47.269618+00:00",
         "summary": "show-me-your-work: clean scan, no threats detected",
         "fresh": true
       },
-      "installed_at": "2026-10-18T22:40:11.606655+00:00",
-      "updated_at": "2026-10-18T22:40:11.606655+00:00"
+      "installed_at": "2026-11-25T00:03:47.274396+00:00",
+      "updated_at": "2026-11-25T00:03:47.274396+00:00"
     },
     "swarm": {
       "source": "url",
       "identifier": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/swarm/SKILL.md",
       "trust_level": "community",
       "scan_verdict": "safe",
-      "content_hash": "sha256:81a5c12cbc45bee0",
+      "content_hash": "sha256:2165745ad46a812a",
       "install_path": "swarm",
       "files": [
         "SKILL.md"
@@ -6276,27 +6344,27 @@
         "awaiting_name": false
       },
       "scan_provenance": {
-        "bundle_hash": "sha256:81a5c12cbc45bee06720a9df00fa70340d91f9f368081bfc3657a63ff4dafe22",
-        "scanner_version": "skills-guard-v10",
+        "bundle_hash": "sha256:2165745ad46a812a68c5d121350a1b13c4409965863e6b61c391d0898f2ad935",
+        "scanner_version": "skills-guard-v16",
         "source": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/swarm/SKILL.md",
         "source_url": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/swarm/SKILL.md",
-        "verdict": "safe",
         "trust_level": "community",
+        "verdict": "safe",
         "findings": [],
         "rules": [],
-        "scanned_at": "2026-10-26T23:10:18.126204+00:00",
+        "scanned_at": "2026-11-25T00:03:47.373121+00:00",
         "summary": "swarm: clean scan, no threats detected",
         "fresh": true
       },
-      "installed_at": "2026-10-26T23:10:18.128626+00:00",
-      "updated_at": "2026-10-26T23:10:18.128626+00:00"
+      "installed_at": "2026-11-25T00:03:47.376096+00:00",
+      "updated_at": "2026-11-25T00:03:47.376096+00:00"
     },
     "technical-writing": {
       "source": "url",
       "identifier": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/technical-writing/SKILL.md",
       "trust_level": "community",
       "scan_verdict": "safe",
-      "content_hash": "sha256:f795572d031a4944",
+      "content_hash": "sha256:aec1c14e4d774daf",
       "install_path": "technical-writing",
       "files": [
         "SKILL.md"
@@ -6307,27 +6375,27 @@
         "awaiting_name": false
       },
       "scan_provenance": {
-        "bundle_hash": "sha256:f795572d031a4944d87a9395adb8cb133f2159be486dfb251b32ac3d4abc029b",
-        "scanner_version": "skills-guard-v10",
+        "bundle_hash": "sha256:aec1c14e4d774dafe650aaeaae6dcc4c1c1bdafea48802ad60f26fa1d2b2771b",
+        "scanner_version": "skills-guard-v16",
         "source": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/technical-writing/SKILL.md",
         "source_url": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/technical-writing/SKILL.md",
-        "verdict": "safe",
         "trust_level": "community",
+        "verdict": "safe",
         "findings": [],
         "rules": [],
-        "scanned_at": "2026-10-15T12:35:41.454314+00:00",
+        "scanned_at": "2026-11-25T00:03:47.468350+00:00",
         "summary": "technical-writing: clean scan, no threats detected",
         "fresh": true
       },
-      "installed_at": "2026-10-15T12:35:41.458117+00:00",
-      "updated_at": "2026-10-15T12:35:41.458117+00:00"
+      "installed_at": "2026-11-25T00:03:47.471211+00:00",
+      "updated_at": "2026-11-25T00:03:47.471211+00:00"
     },
     "unslop": {
       "source": "url",
       "identifier": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/unslop/SKILL.md",
       "trust_level": "community",
       "scan_verdict": "safe",
-      "content_hash": "sha256:a45d39871eedccbe",
+      "content_hash": "sha256:fb992526fc6c2c34",
       "install_path": "unslop",
       "files": [
         "SKILL.md"
@@ -6338,35 +6406,30 @@
         "awaiting_name": false
       },
       "scan_provenance": {
-        "bundle_hash": "sha256:a45d39871eedccbe33292962b6afed412802c764309d2cbec274287db8b3b3f2",
-        "scanner_version": "skills-guard-v10",
+        "bundle_hash": "sha256:fb992526fc6c2c34af20a88bd5645ad6f2fbd9246841afc74053aaf24dc84459",
+        "scanner_version": "skills-guard-v16",
         "source": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/unslop/SKILL.md",
         "source_url": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/unslop/SKILL.md",
-        "verdict": "safe",
         "trust_level": "community",
+        "verdict": "safe",
         "findings": [],
         "rules": [],
-        "scanned_at": "2026-10-15T12:36:02.350454+00:00",
+        "scanned_at": "2026-11-25T00:03:47.596990+00:00",
         "summary": "unslop: clean scan, no threats detected",
         "fresh": true
       },
-      "installed_at": "2026-10-15T12:36:02.353969+00:00",
-      "updated_at": "2026-10-15T12:36:02.353969+00:00"
+      "installed_at": "2026-11-25T00:03:47.600145+00:00",
+      "updated_at": "2026-11-25T00:03:47.600145+00:00"
     },
     "why": {
       "source": "url",
       "identifier": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/why/SKILL.md",
       "trust_level": "community",
       "scan_verdict": "safe",
-      "content_hash": "sha256:3e37153dc0459838",
+      "content_hash": "sha256:c15556aaaf028496",
       "install_path": "why",
       "files": [
-        "SKILL.md",
-        "references/epistemics.md",
-        "references/investigator-prompt.md",
-        "references/source-playbook.md",
-        "references/sources/incident-postmortem.md",
-        "references/synthesizer-prompt.md"
+        "SKILL.md"
       ],
       "metadata": {
         "url": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/why/SKILL.md",
@@ -6374,20 +6437,20 @@
         "awaiting_name": false
       },
       "scan_provenance": {
-        "bundle_hash": "sha256:3e37153dc045983811b73fa51bce8e95fd036749d03c178fc8e1658864f23e5e",
-        "scanner_version": "skills-guard-v10",
+        "bundle_hash": "sha256:c15556aaaf02849636e43b0b995cea0da8181adb8248dcc712069a13e57dcf9c",
+        "scanner_version": "skills-guard-v16",
         "source": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/why/SKILL.md",
         "source_url": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/why/SKILL.md",
-        "verdict": "safe",
         "trust_level": "community",
+        "verdict": "safe",
         "findings": [],
         "rules": [],
-        "scanned_at": "2026-10-26T23:10:18.415438+00:00",
+        "scanned_at": "2026-11-25T00:03:47.775879+00:00",
         "summary": "why: clean scan, no threats detected",
         "fresh": true
       },
-      "installed_at": "2026-10-26T23:10:18.418710+00:00",
-      "updated_at": "2026-10-26T23:10:18.418710+00:00"
+      "installed_at": "2026-11-25T00:03:47.781322+00:00",
+      "updated_at": "2026-11-25T00:03:47.781322+00:00"
     }
   }
 }

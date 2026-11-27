@@ -1,0 +1,13 @@
+{
+  "bundle_hash": "sha256:fdbe36aee2eb391608c21c52738bbe1b9e4880d054f13f0c688afabf749185b4",
+  "scanner_version": "skills-guard-v16",
+  "source": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/principle-separate-before-serializing-shared-state/SKILL.md",
+  "source_url": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/principle-separate-before-serializing-shared-state/SKILL.md",
+  "trust_level": "community",
+  "verdict": "safe",
+  "findings": [],
+  "rules": [],
+  "scanned_at": "2026-11-25T00:03:46.412130+00:00",
+  "summary": "principle-separate-before-serializing-shared-state: clean scan, no threats detected",
+  "fresh": true
+}

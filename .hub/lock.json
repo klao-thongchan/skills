@@ -4229,7 +4229,7 @@
       "identifier": "official/creative/comfyui",
       "trust_level": "builtin",
       "scan_verdict": "dangerous",
-      "content_hash": "sha256:38f3caef8959b019",
+      "content_hash": "sha256:ed96ae229ed056e8",
       "install_path": "creative/comfyui",
       "files": [
         "SKILL.md",
@@ -4268,7 +4268,7 @@
       ],
       "metadata": {},
       "scan_provenance": {
-        "bundle_hash": "sha256:38f3caef8959b01915b73c0df57bb0003e0e5b8cef103046c59e2ed5da6b19c9",
+        "bundle_hash": "sha256:ed96ae229ed056e8fa3697dbeb4afa87c7c8da117622741d0003ce1be5efde41",
         "scanner_version": "skills-guard-v16",
         "source": "official",
         "source_url": "official/creative/comfyui",
@@ -4766,7 +4766,7 @@
             "severity": "medium",
             "category": "network",
             "file": "scripts/_common.py",
-            "line": 43,
+            "line": 45,
             "match": "DEFAULT_LOCAL_HOST = \"http://127.0.0.1:8188\"",
             "description": "hardcoded IP address with port"
           },
@@ -4775,7 +4775,7 @@
             "severity": "medium",
             "category": "supply_chain",
             "file": "scripts/_common.py",
-            "line": 463,
+            "line": 501,
             "match": "\"Install with: pip install requests\"",
             "description": "pip install without version pinning"
           },
@@ -4854,12 +4854,12 @@
           "system_passwd_access",
           "unpinned_pip_install"
         ],
-        "scanned_at": "2026-11-25T00:03:44.028309+00:00",
+        "scanned_at": "2026-12-02T12:59:53.642649+00:00",
         "summary": "comfyui: dangerous — 63 finding(s) in execution, exfiltration, network, obfuscation, supply_chain, traversal",
         "fresh": true
       },
-      "installed_at": "2026-11-25T00:03:44.039006+00:00",
-      "updated_at": "2026-11-25T00:03:44.039006+00:00"
+      "installed_at": "2026-12-02T12:59:53.655510+00:00",
+      "updated_at": "2026-12-02T12:59:53.655510+00:00"
     },
     "rss-feeds": {
       "source": "official",
@@ -5430,7 +5430,7 @@
       "identifier": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/poteto-help/SKILL.md",
       "trust_level": "community",
       "scan_verdict": "safe",
-      "content_hash": "sha256:6b12379308942520",
+      "content_hash": "sha256:8ea74d0a9d8c0f3f",
       "install_path": "poteto-help",
       "files": [
         "SKILL.md",
@@ -5443,7 +5443,7 @@
         "awaiting_name": false
       },
       "scan_provenance": {
-        "bundle_hash": "sha256:6b12379308942520f33e4ccac6700e5a0cd1202332f40f940fd7fcd36396730c",
+        "bundle_hash": "sha256:8ea74d0a9d8c0f3ff5a06b1eb62baa1fa9de17a7e672833e4da0a2f04a4ad313",
         "scanner_version": "skills-guard-v16",
         "source": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/poteto-help/SKILL.md",
         "source_url": "https://raw.githubusercontent.com/backnotprop/pstack/main/skills/poteto-help/SKILL.md",
@@ -5451,12 +5451,12 @@
         "verdict": "safe",
         "findings": [],
         "rules": [],
-        "scanned_at": "2026-11-25T00:03:45.253461+00:00",
+        "scanned_at": "2026-12-02T12:59:54.092481+00:00",
         "summary": "poteto-help: clean scan, no threats detected",
         "fresh": true
       },
-      "installed_at": "2026-11-25T00:03:45.256739+00:00",
-      "updated_at": "2026-11-25T00:03:45.256739+00:00"
+      "installed_at": "2026-12-02T12:59:54.095187+00:00",
+      "updated_at": "2026-12-02T12:59:54.095187+00:00"
     },
     "principle-attack-the-premise": {
       "source": "url",

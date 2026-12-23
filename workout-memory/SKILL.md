@@ -18,6 +18,7 @@ Use these files:
 - ~/Health/Workout/workout_log.jsonl
 - ~/Health/Workout/exercise_profiles.yaml
 - ~/Health/Workout/machine_aliases.yaml
+- ~/Health/Workout/training_goal.yaml
 - ~/Health/Workout/weekly_reviews.md
 
 Do not rely only on Hermes persistent memory for numeric workout records.
@@ -34,6 +35,12 @@ Treat these prefixes as workout logging commands:
 - workout-memory log:
 - gym log:
 - gym:
+- gyn: (common mobile keyboard adjacent-key typo for gym:)
+
+### Compound and Batch Inputs
+
+- **Batch Logging:** The user often logs multiple exercises in a single message (multiple `gym:` lines). Parse and append each exercise as a separate record in `workout_log.jsonl`, update each profile, and summarize all logged exercises in one response.
+- **Combined Recall + Log:** If the user includes a question (e.g., `hip adduction and hipabduction ?`) along with logging commands, answer the query (e.g., comparing movements, recalling previous weights) in addition to confirming the saved logs. Do not drop the question.
 
 ## Input Examples
 
@@ -105,6 +112,13 @@ When the user logs a workout, parse and save:
 - notes
 - cardio-specific fields when present, such as incline, speed_kmh, duration, distance, and average_heart_rate_bpm
 
+### Discrepant Cardio Metrics (Wearable vs Machine Console)
+
+When the user provides a wearable metric (e.g. `avg hr 110`) alongside a machine console photo that shows `0` or missing values (e.g. console HR shows `0` due to not holding grips):
+- Prefer the user-reported wearable reading as primary for `average_heart_rate_bpm`.
+- Do not treat console `0` as conflicting or invalidating; gym consoles frequently display `0` when contact sensors or chest straps are not connected.
+- Clarify in `notes` that the metric reflects the user's wearable tracker.. Parse duration from clock notation when given (e.g., `1:08:00` → 68 minutes / 4080 seconds). If both treadmill speed setting and total distance/duration are given, record the reported speed as `speed_kmh` and calculate `average_speed_kmh_from_distance_time` if they differ.
+
 For unilateral free-weight movements where the user gives side-specific effort, store RPE as a mapping instead of flattening it:
 
 ```yaml
@@ -117,7 +131,13 @@ Also preserve the asymmetry in `notes` and progression. If one side is clearly h
 
 For unilateral or independent-handle/side machines (e.g., \"25kg each arm\", \"25kg each side\"):
 - Record the single-side load in `weight_kg` (e.g., 25 kg, NOT 50 kg total).
-- Store `weight_note: "<X> kg per side / each arm"` to prevent accidental doubling and distorted PR tracking.
+- Store `weight_note: \"<X> kg per side / each arm\"` to prevent accidental doubling and distorted PR tracking.
+
+For barbell and plate-loaded movements where the user notes that the weight excludes the bar (e.g., "20kg not include bar", "plates only", "excluding bar"):
+- Do not assume or add an estimated bar weight (e.g., 20 kg Olympic bar vs. 15 kg).
+- Store the plate weight in `weight_kg`.
+- Store `weight_note: \"<X> kg excludes bar weight / plates only\"` in both `workout_log.jsonl` and `exercise_profiles.yaml`.
+- In the confirmation and notes, explicitly state that the weight reflects plate load only to avoid distorted PR tracking or progression confusion.
 
 If the user says "3 set, 15 times for each set", store:
 
@@ -143,6 +163,20 @@ After appending to `workout_log.jsonl`, verify that the record parses cleanly as
 Append every workout to workout_log.jsonl.
 
 Update exercise_profiles.yaml with the latest known state for that exercise. When updating exercise_profiles.yaml, upsert the specific exercise entry or regenerate across the full workout_log.jsonl. Never overwrite the profiles file with only the current exercise, which destroys historical exercise profiles.
+
+### Cardio Console Extraction (Treadmills / Displays)
+
+When logging from treadmill console photos (e.g., Matrix, Life Fitness):
+- Separate workout vs. cooldown: Displays often split stats into "WORKOUT", "COOLDOWN", and "TOTAL". Store the total session values in standard top-level fields (`duration_minutes`, `distance_km`, `calories_kcal`, `speed_kmh`) so aggregate queries match actual work, while recording phase breakdowns (`workout_duration_seconds`, `cooldown_duration_seconds`, `workout_distance_km`, `cooldown_distance_km`, `workout_speed_kmh`, `peak_incline`).
+- Sensor zeros: If heart rate displays 0 bpm, record `average_heart_rate_bpm: null` (sensor disengaged/unavailable), never literal 0.
+- Peak vs average incline: If console displays "Peak Incline", record it as `peak_incline: <N>` and set `incline: null` unless an overall average incline is explicitly displayed.
+
+### Safe Profile Updates Without PyYAML
+
+The host macOS Python interpreter may lack `yaml` (PyYAML). When updating `exercise_profiles.yaml`:
+- Do not assume `import yaml` is installed; use robust line-based or regex manipulation, or test `import yaml` before relying on it.
+- Watch for duplicate section keys: files may contain multiple historical blocks for an exercise (e.g. earlier `Walking:` entries). Always target the final or canonical block.
+- In regex block slicing, advance past the entire exercise header (`start + len(exercise_name) + 2`) before searching for the next top-level key (`r'(?m)^[^ \s\n][^\n]*:\n'`), preventing zero-length block matching. Preserve existing `aliases`, `body_parts`, and `progression` subsections while updating `latest:`.
 
 Never delete or overwrite historical log entries unless the user explicitly asks for correction.
 
@@ -270,7 +304,17 @@ When the user asks to analyze past records or how to improve toward a goal:
    - High RPE clustering (consistently working at RPE 9–10 instead of building volume at RPE 7–8).
    - Pain or fatigue flags (e.g. lower back discomfort on high-impact/stair equipment).
 5. Recommend a consolidated routine (e.g. alternating A/B template with fixed machine movements) and double-progression rules.
-6. Verify the core objective (e.g., fat loss vs. hypertrophy vs. back resilience) if not specified in the logs, and prompt for target clarification before prescribing specific volume targets.
+6. Verify the core objective (e.g., fat loss vs. hypertrophy vs. back resilience) if not specified in the logs, and check `training_goal.yaml`. Note any divergence between the stored training directives (e.g., low-volume maximal strength) and desired physical outcomes (e.g., fat loss or conditioning).
+7. Assess body composition queries honestly:
+   - Clarify that workout logs prove activity volume and muscle-preservation stimulus, not caloric deficit or actual fat loss.
+   - Ground progress in objective tracking (weight trends, body composition scans) rather than subjective workout exertion alone.
+
+## Training Impact on Biomarkers & Recovery
+
+When reviewing workouts alongside lab results or biomarker questions:
+- Strenuous resistance training, heavy eccentric loading, or unaccustomed exercise within 24–72 hours can transiently elevate muscle damage markers, AST (SGOT), and ALT (SGPT).
+- Check `workout_log.jsonl` for workouts preceding the test date before interpreting enzyme elevations.
+- Present exercise timing as plausible physiological context without diagnosing or dismissing medical follow-up; advise mentioning recent training to the physician.
 
 ## Best Records & PR Queries
 

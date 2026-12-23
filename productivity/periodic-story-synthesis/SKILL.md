@@ -37,6 +37,8 @@ Treat existing article indexes and unrelated note sections as preserved content,
 
 Enumerate expected lower-level periods before reading. Process the evidence that is available; missing notes or incomplete blocks are coverage gaps, not blockers. Never infer that nothing happened on missing dates. Mark the review as partial in Coverage, list exact missing or incomplete sources, and qualify conclusions to the evidence actually reviewed. Stop only for a concrete integrity blocker (for example, wrong-period sources, unreadable evidence, or an unsafe destination conflict), not merely because coverage is incomplete.
 
+When a multi-source audit or periodic review is requested that includes both local notes and external integrations (such as Google services or APIs) and external access is unavailable or fails, explicitly clarify whether the user wants to proceed with a partial local-only review or pause until connectivity is restored. Never assume silence means all external activity was absent. Avoid attempting unbounded or unvalidated queries against disconnected external MCP endpoints.
+
 Prefer the nearest complete lower-level synthesis because it has already deduplicated source activity. Use the next lower level only to fill a named gap or verify a material claim. Do not count the same event again when it appears across daily, monthly, and quarterly notes.
 
 Carry an open loop forward only when the sources do not establish that it was completed, abandoned, or superseded. Record closures and reversals as changes. Separate adopted decisions from suggestions, and observed downstream effects from plausible explanations.

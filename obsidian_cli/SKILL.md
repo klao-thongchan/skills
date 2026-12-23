@@ -43,6 +43,7 @@ Use this skill when Klao asks to:
 
 - search the Obsidian vault
 - read notes
+- search daily notes or periodic notes for user reflections, relationship dynamics, or recurring topics
 - inspect tags
 - inspect tasks
 - inspect backlinks
@@ -118,7 +119,7 @@ Python is allowed only when:
 
 ### Long Markdown Note Creation
 
-For long Markdown note creation, prefer shell heredoc or Obsidian CLI `create`/`append`. Do not default to Python.
+For multi-line notes, structured planning documents, or articles, ALWAYS use shell quoted heredoc (`<<'MARKDOWN'`) or direct file creation, then open/verify with Obsidian CLI. Do not pass multi-line content through `obsidian create content="..."` or `obsidian append content="..."`.
 
 Preferred long-note pattern:
 
@@ -131,6 +132,9 @@ MARKDOWN
 
 cd "$VAULT_PATH" && obsidian open path="path/to/note.md"
 ```
+
+Pitfall:
+- Never pass text containing Markdown backticks (e.g. `code` or file paths) inside double-quoted shell commands like `obsidian create content="..."` — bash treats backticks inside double quotes as command substitution, executing the path as a shell command (failing with `Permission denied`) and silently stripping the token from the created note. Use quoted heredoc `<<'MARKDOWN'` to prevent any shell variable or backtick expansion.
 
 ### Reporting When Python Is Used
 
@@ -320,7 +324,8 @@ Created year: [[YYYY]]
 ```
 
 3. Connect to the vault graph: add a `## Related notes` section at the end linking 2–4 relevant existing notes so the note does not become an orphan.
-4. Verify structure with `obsidian outline path="30_Area/chatGPT Conversations/<Title>.md"` instead of piping whole files.
+4. Verify structure with `obsidian outline path="30_Area/chatGPT Conversations/<Title>.md"` and inspect outgoing links with `obsidian links path="..."` instead of piping whole files.
+   - *Cache latency pitfall:* If `obsidian outline` returns `No headings found.` immediately after creating or writing a note, Obsidian's background metadata cache has not finished indexing the file yet. Run `obsidian read path="..."` or `obsidian links path="..."` to trigger cache hydration, then re-check `obsidian outline`.
 
 Examples:
 
@@ -763,7 +768,7 @@ When Klao provides an article or tells any profile to write an article:
 5. Extract durable concepts into `30_Area/` or `31_Technical_Area/` only if requested.
 6. Create workflows in `60_Workflows/` only when the article contains repeatable execution logic.
 7. Create prompts in `70_Prompts/` only when the article contains reusable prompt patterns.
-8. For long articles, write via shell heredoc (`cat > "$VAULT_PATH/20_Articles/<YYYY>_Article/<Title>.md" <<'MARKDOWN'`) or `obsidian create`, then verify creation by checking the note outline via Obsidian CLI (`cd "$VAULT_PATH" && obsidian outline path="..."`, or verify the on-disk file if CLI IPC times out). Avoid piping large files through `obsidian read` during verification as Obsidian CLI IPC can time out on long notes.
+8. For long articles, write via shell heredoc (`cat > "$VAULT_PATH/20_Articles/<YYYY>_Article/<Title>.md" <<'MARKDOWN'`) or `obsidian create`. When verifying via Obsidian CLI, always run `obsidian open path="..."` before `obsidian outline path="..."` (outline can report "File not found" if the note was not first opened in Obsidian's active session or tab). Avoid piping large files through `obsidian read` during verification as Obsidian CLI IPC can time out on long notes.
 
 ### Telegram / Chat Delivery Rule (Mandatory for Articles)
 

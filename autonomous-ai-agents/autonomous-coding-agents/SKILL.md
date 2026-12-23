@@ -52,6 +52,16 @@ codex exec --full-auto 'Refactor the auth module and run tests'
 
 Codex auth may be via `OPENAI_API_KEY`, Codex OAuth under `~/.codex/auth.json`, or Hermes-managed OpenAI Codex auth for Hermes itself; do not equate a missing env var with missing auth.
 
+#### Querying Codex Rate Limits via Local RPC
+
+To inspect current account usage, 5-hour window limits, and reset times without web scraping or exposing tokens, query the local CLI app-server using JSON-RPC over stdin/stdout:
+- Launch `/opt/homebrew/bin/codex -s read-only -a never app-server`
+- Send `{"id": 1, "method": "initialize", "params": {"clientInfo": {"name": "probe", "version": "1"}}}`
+- Send notification `{"method": "initialized", "params": {}}`
+- Send request `{"id": 2, "method": "account/rateLimits/read", "params": {}}` (or `account/read` for plan/account info)
+- Response payload: `rateLimits.primary` exposes `usedPercent`, `windowDurationMins` (300 for 5-hour window), and `resetsAt` (UNIX epoch seconds). `secondary` tracks weekly rolling limits (10080 mins).
+- Rule: Always launch with `-s read-only -a never` so the RPC server cannot trigger unprompted filesystem mutations or interactive stalls.
+
 ### OpenCode
 
 Use OpenCode when that CLI is installed/configured or when the task benefits from its model/provider setup. Treat it like the others: PTY, git repo, bounded prompt, independent verification.
@@ -70,6 +80,14 @@ Avoid running two agents in the same worktree unless one is strictly read-only.
 
 Clone or checkout the PR in a disposable directory, ask the agent for review notes, then independently inspect the diff before posting comments. Agent output is an advisory draft, not proof.
 
+## Quota and Rate-Limit Inspection
+
+When monitoring usage, limits (e.g. 5-hour rolling windows), or reset times across coding agents:
+- **Reuse existing authenticated CLI/daemon state:** Never ask the user to type credentials or scrape interactive web login walls when a CLI is already authenticated locally.
+- **Codex:** Queries local session/app-server RPC or session history under `~/.codex/` without interactive browser logins.
+- **Antigravity:** Local quota queries rely on the Antigravity desktop app or background language server running on localhost. If the app is closed, headless quota queries cannot connect.
+- **Gemini CLI:** Uses Google Code Assist internal endpoints with credentials in `~/.gemini/oauth_creds.json`. Always check `expiry_date` before querying; expired access tokens must be refreshed via the CLI before internal APIs accept requests.
+
 ## Common Pitfalls
 
 1. **No PTY for interactive CLIs.** Use `pty=true` or commands can hang.
@@ -77,6 +95,7 @@ Clone or checkout the PR in a disposable directory, ask the agent for review not
 3. **Believing self-reports.** Always verify files, tests, commits, PR URLs, and CI yourself.
 4. **Unsafe auto-approval.** `--yolo`/broad auto modes can damage unrelated files; isolate in worktrees.
 5. **Prompt under-specification.** Include acceptance criteria and test commands in the delegated prompt.
+6. **Failing quota probes on expired tokens or dead daemons.** Quota checks that bypass the interactive CLI must account for background daemon requirements (Antigravity) or OAuth token expiration timestamps (Gemini).
 
 ## Verification Checklist
 

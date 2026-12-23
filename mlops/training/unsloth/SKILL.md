@@ -29,7 +29,28 @@ This skill should be triggered when:
 
 ### Common Patterns
 
-*Quick reference patterns will be added as you use the skill.*
+#### Serving Unsloth Studio to Remote & Mobile Devices
+Unsloth Desktop / Studio does not have a native mobile app for iOS or Android. Serve models to mobile devices and remote browsers using its built-in web endpoints:
+
+1. **Out-of-Home / Remote HTTPS Access (Cloudflare Tunnel)**
+   ```bash
+   unsloth studio --secure -p 8888
+   ```
+   - In UI: **Settings → Remote & LAN → Remote access → Start**.
+   - Remote devices connect via the generated `https://<random>.trycloudflare.com` URL in any mobile browser (Safari/Chrome).
+   - Sign in on the remote browser as user `unsloth` with the configured remote/admin password.
+
+2. **Local Area Network (LAN) Access (Same Wi-Fi)**
+   ```bash
+   unsloth studio -H 0.0.0.0 -p 8888
+   ```
+   - In UI: **Settings → Remote & LAN → LAN access → Start**.
+   - Other devices on the same subnet connect via `http://<machine-ip>:8888`.
+
+#### Operational Rules and Pitfalls
+- **Use `--secure` rather than `-H 0.0.0.0 --cloudflare` for internet access**: `--secure` forces a loopback (`127.0.0.1`) bind and fails closed if the tunnel drops, whereas combining wildcard bind with `--cloudflare` leaves a raw, unencrypted HTTP port reachable on the network.
+- **Pass `--disable-tools` when opening remote tunnels**: Terminal and Python code execution run as the host user, so an exposed endpoint with enabled tools permits remote code execution.
+- **Set a non-default admin password before starting a tunnel**: Unsloth enforces an admin password gate before public exposure; remote web clients authenticate using this password with the username `unsloth`.
 
 ## Reference Files
 

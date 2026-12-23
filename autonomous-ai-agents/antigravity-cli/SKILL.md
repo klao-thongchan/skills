@@ -221,6 +221,7 @@ another agent's plan or diff.
   envelope. Don't try to parse a JSON object out of it (unlike `claude-code`).
 - Bound print runs with `--print-timeout` (default `5m`), not `--max-turns`
   (which does not exist on `agy`).
+- Quota and usage inspection: `/usage` is an interactive TUI slash command. Headless or external quota probes query Antigravity's local language server/daemon on localhost; if the Antigravity desktop app or background daemon is closed, external local quota probes will fail.
 
 ## Verification
 
